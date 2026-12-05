@@ -133,7 +133,7 @@ function renderProjects(list) {
 
     card.innerHTML = `
       <div class="project-card__img-wrapper">
-        <img src="${project.image}" alt="${project.title}" loading="lazy">
+        <img src="${project.image}" alt="${project.title}" decoding="async" loading="lazy" width="1200" height="900">
       </div>
       <div class="project-card__description">
         ${techBadgesHTML ? `<div class="project-card__techs">${techBadgesHTML}</div>` : ""}
