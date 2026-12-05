@@ -1,0 +1,146 @@
+@use "../mixins/index" as m;
+@use "../abstracts/index" as v;
+
+.l-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 v.$spacing-md;
+  height: 70px;
+  background: var(--header-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  position: fixed;
+  width: 100%;
+  z-index: 100;
+
+  @include m.respond-to(md) {
+    padding: 0 v.$spacing-lg;
+  }
+}
+
+#logo-3d {
+  display: block;
+  width: 65px;
+  height: 65px;
+  position: relative;
+}
+
+.header {
+  &__logo-preview {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  &__logo-canvas {
+    display: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__is-loaded {
+    .header__logo-preview {
+      display: none;
+    }
+
+    &__logo-canvas {
+      display: block;
+    }
+  }
+  &__items {
+    display: flex;
+    gap: v.$spacing-md;
+    list-style: none;
+
+    @include m.respond-to(md) {
+      gap: v.$spacing-lg;
+    }
+  }
+
+  &__link {
+    font-family: v.$font-secondary;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.3s;
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      right: 100%;
+      height: 1px;
+      background: var(--orange);
+      transition: right 0.3s ease;
+    }
+
+    &:hover {
+      color: var(--text);
+
+      &::after {
+        right: 0;
+      }
+    }
+  }
+
+  &__toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: v.$spacing-md;
+    background-color: var(--chip-bg);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 5px;
+  }
+
+  &__svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    color: var(--muted);
+    cursor: pointer;
+    transition:
+      color 0.3s,
+      transform 0.2s;
+
+    &:hover {
+      color: var(--orange);
+      transform: scale(1.08);
+    }
+  }
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    &.is-active {
+      background: var(--bg);
+
+      .header__svg {
+        color: var(--orange);
+      }
+    }
+  }
+}

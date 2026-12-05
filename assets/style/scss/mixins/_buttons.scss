@@ -1,0 +1,60 @@
+@use "../abstracts/index" as v;
+
+@mixin btn-primary {
+  --btn-fill: var(--bg);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: v.$spacing-md v.$spacing-lg;
+  border-radius: 50px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--btn-fill), var(--btn-fill)) padding-box,
+    var(--gradient) border-box;
+  color: var(--text);
+  white-space: nowrap;
+  font-family: v.$font-secondary;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background:
+      var(--gradient) padding-box,
+      var(--gradient) border-box;
+    color: white;
+    box-shadow: 0 0 16px rgba(var(--orange-rgb), 0.4);
+  }
+}
+
+@mixin btn-secondary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.9rem 1.6rem;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: v.$font-secondary;
+  font-size: 0.8rem;
+  transition: border-color 0.3s;
+
+  &:hover {
+    border-color: rgba(var(--orange-rgb), 0.5);
+  }
+}
+
+@mixin icon-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--gradient);
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 0 14px rgba(var(--orange-rgb), 0.5);
+    transform: translateY(-2px);
+  }
+}
