@@ -22,7 +22,7 @@
   function applyTheme(next) {
     root.setAttribute("data-theme", next);
 
-    document.querySelectorAll(".toggle [data-theme]").forEach((btn) => {
+    document.querySelectorAll(".header__toggle [data-theme]").forEach((btn) => {
       const active = btn.dataset.theme === next;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", String(active));
@@ -30,7 +30,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll(".toggle [data-theme]").forEach((btn) => {
+    document.querySelectorAll(".header__toggle [data-theme]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const next = btn.dataset.theme;
         applyTheme(next);
