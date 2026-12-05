@@ -214,10 +214,3 @@ export function Projects() {
 
   loadProjects();
 }
-
-const lenis = new Lenis({
-    autoRaf: true,
-    lerp: 0.07,
-    smoothWheel: true,
-    wheelMultiplier: 0.9
-});

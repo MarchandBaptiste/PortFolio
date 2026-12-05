@@ -30,3 +30,11 @@ export function ScrollReveal() {
   window.addEventListener("load", checkVisibility);
   checkVisibility();
 }
+
+// Pour le scrollSmouth
+const lenis = new Lenis({
+    autoRaf: true,
+    lerp: 0.05,
+    smoothWheel: true,
+    wheelMultiplier: 0.9
+});
