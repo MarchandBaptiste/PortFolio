@@ -11,8 +11,6 @@ let closeBtn = null;
 let sheet = null;
 let lastFocused = null;
 
-/* ---------- Modale ---------- */
-
 function openModal(project) {
   const isTeam = (project.role || "").toLowerCase() === "equipe";
 
@@ -114,8 +112,6 @@ function SheetDrag() {
   });
 }
 
-/* ---------- Cartes ---------- */
-
 function renderProjects(list) {
   container.innerHTML = "";
 
@@ -159,8 +155,6 @@ function renderProjects(list) {
   });
 }
 
-/* ---------- Filtres ---------- */
-
 function setActiveFilter(type) {
   filterButtons.forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.type === type);
@@ -175,8 +169,6 @@ function applyFilter(type) {
 
   renderProjects(list);
 }
-
-/* ---------- Chargement JSON ---------- */
 
 async function loadProjects() {
   try {
@@ -193,8 +185,6 @@ async function loadProjects() {
     container.innerHTML = `<p class="empty-message">Impossible de charger les projets.</p>`;
   }
 }
-
-/* ----------  ---------- */
 
 export function Projects() {
   container = document.getElementById("projects-container");

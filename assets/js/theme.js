@@ -2,11 +2,12 @@
   const root = document.documentElement;
   root.classList.add("js");
 
-  // Thème de l'OS par défaut
-  const prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+  // OS par défaut
+  const prefersLight = window.matchMedia(
+    "(prefers-color-scheme: light)",
+  ).matches;
   let mode = prefersLight ? "light" : "dark";
 
-  // Un choix forcé prend le dessus
   try {
     const saved = localStorage.getItem("theme");
     if (saved === "light" || saved === "dark") mode = saved;
@@ -14,6 +15,10 @@
 
   root.setAttribute("data-theme", mode);
 
+  /**
+   * Permet d'appliquer le theme de couleur avec les changements nécessaires
+   * @param {*} next 
+   */
   function applyTheme(next) {
     root.setAttribute("data-theme", next);
 

@@ -1,4 +1,8 @@
-// ---------- Badges technos ----------
+/**
+ * Permet de construire le badge techBadges
+ * @param {*} techBadges 
+ * @returns Un span techBadges dynamique
+ */
 export function renderTechBadges(techBadges) {
   if (!Array.isArray(techBadges) || techBadges.length === 0) return "";
 
@@ -7,7 +11,9 @@ export function renderTechBadges(techBadges) {
     .join("");
 }
 
-// ---------- Révélation au scroll ----------
+/**
+ * Permet une appartition du contenue au scroll
+ */
 export function ScrollReveal() {
   const targets = document.querySelectorAll(".projects");
   if (!targets.length) return;
