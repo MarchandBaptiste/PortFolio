@@ -133,8 +133,28 @@ button {
   display: block;
   width: 65px;
   height: 65px;
+  position: relative;
 }
 
+.header__logo-preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.header__logo-canvas {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+.header__is-loaded .header__logo-preview {
+  display: none;
+}
+.header__is-loaded__logo-canvas {
+  display: block;
+}
 .header__items {
   display: flex;
   gap: 1rem;
