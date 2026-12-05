@@ -36,30 +36,6 @@
   --footer-link: rgba(255, 255, 255, 0.3);
 }
 
-@media (prefers-color-scheme: light) {
-  :root[data-theme="auto"] {
-    color-scheme: light;
-    --bg: #fffafa;
-    --card: #ffffff;
-    --border: rgba(0, 0, 0, 0.08);
-    --muted: rgba(0, 0, 0, 0.55);
-    --text: #080808;
-    --text-soft: rgba(8, 8, 8, 0.65);
-    --header-bg: rgba(255, 250, 250, 0.68);
-    --chip-bg: rgba(0, 0, 0, 0.03);
-    --img-bg: #e8e2da;
-    --modal-bg: #ffffff;
-    --overlay: rgba(0, 0, 0, 0.55);
-    --close-bg: rgba(255, 255, 255, 0.75);
-    --shadow: rgba(0, 0, 0, 0.12);
-    --shadow-strong: rgba(0, 0, 0, 0.2);
-    --ring: rgba(0, 0, 0, 0.04);
-    --sheet-shadow: rgba(0, 0, 0, 0.1);
-    --footer-text: rgba(0, 0, 0, 0.4);
-    --footer-link: rgba(0, 0, 0, 0.45);
-  }
-}
-
 :root[data-theme="light"] {
   color-scheme: light;
   --bg: #fffafa;
@@ -200,7 +176,8 @@ header {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
-  background-color: var(--footer-text);
+  background-color: var(--chip-bg);
+  border: 1px solid var(--border);
   border-radius: 30px;
   padding: 5px;
 }
