@@ -1,6 +1,8 @@
 @use "../mixins/index" as m;
+@use "../abstracts/index" as v;
 
-.hero {
+/* HERO */
+.l-hero {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -12,7 +14,9 @@
   @include m.respond-to(md) {
     padding: 100px 6vw 0;
   }
+}
 
+.hero {
   &__inner {
     display: flex;
     flex-direction: column;
@@ -24,7 +28,29 @@
 
     @include m.respond-to(md) {
       flex-direction: row;
-      gap: clamp(3rem, 8vw, 8rem);
+      gap: clamp(v.$spacing-xl, 8vw, 8rem);
+    }
+  }
+
+  &__photo-wrapper {
+    width: 140px;
+
+    @include m.respond-to(md) {
+      width: clamp(200px, 22vw, 300px);
+    }
+  }
+
+  &__img-pp {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+    filter: grayscale(15%);
+    transition: filter 0.4s;
+
+    &:hover {
+      filter: grayscale(0%);
     }
   }
 
@@ -33,8 +59,8 @@
   }
 
   &__name {
-    font-family: "Syne", sans-serif;
-    font-size: 2rem;
+    font-family: v.$font-secondary;
+    font-size: v.$spacing-lg;
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.02em;
@@ -47,8 +73,16 @@
     }
   }
 
+  &__name-accent {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
   &__bio {
-    font-size: 1rem;
+    font-size: v.$spacing-md;
     line-height: 1.8;
     color: var(--text-soft);
     max-width: 500px;
@@ -87,42 +121,11 @@
   }
 }
 
-/* Photo */
-.photo-wrapper {
-  width: 140px;
-
-  @include m.respond-to(md) {
-    width: clamp(200px, 22vw, 300px);
-  }
-}
-
-.img-pp {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 16px;
-  display: block;
-  filter: grayscale(15%);
-  transition: filter 0.4s;
-
-  &:hover {
-    filter: grayscale(0%);
-  }
-}
-
-.name-accent {
-  background: var(--gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-.skill-chip {
+.skill__chip {
   padding: 6px 14px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   color: var(--muted);
   background: var(--chip-bg);

@@ -1,0 +1,32 @@
+@use "../mixins/index" as m;
+@use "../abstracts/index" as v;
+
+.hero__btn-primary {
+  @include m.btn-primary;
+}
+
+.modal__btn-primary {
+  @include m.btn-primary;
+  --btn-fill: var(--modal-bg);
+}
+
+.modal__btn-secondary {
+  @include m.btn-secondary;
+}
+
+.hero__social-icons {
+  display: flex;
+  gap: 12px;
+}
+
+.hero__icon-btn {
+  @include m.icon-btn;
+}
+
+.hero__logo-link {
+  width: v.$spacing-lg;
+  height: v.$spacing-lg;
+  object-fit: contain;
+  opacity: 0.9;
+  fill: var(--bg);
+}
