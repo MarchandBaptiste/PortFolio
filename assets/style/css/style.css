@@ -536,7 +536,7 @@ button {
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  transition: border-color 0.3s, transform 0.3s;
 }
 .project-card:hover {
   border-color: rgba(var(--orange-rgb), 0.4);
@@ -547,7 +547,7 @@ button {
   transform: scale(1.04);
 }
 .project-card:hover .project-card__cta {
-  gap: 12px;
+  transform: translateX(4px);
 }
 .project-card__img-wrapper {
   width: 100%;
@@ -577,7 +577,7 @@ button {
   font-weight: 700;
 }
 .project-card__description p {
-  font-size: 0.8 2rem;
+  font-size: 0.8rem;
   color: var(--muted);
   line-height: 1.6;
 }
@@ -597,7 +597,7 @@ button {
   display: flex;
   align-items: center;
   gap: 6px;
-  transition: gap 0.3s;
+  transition: transform 0.3s ease;
 }
 
 .tech-badge {
@@ -658,7 +658,7 @@ button {
   border: 1px solid var(--border);
   color: var(--text);
   font-family: "Syne", sans-serif;
-  font-size: 0.8 2rem;
+  font-size: 0.8rem;
   transition: border-color 0.3s;
 }
 .modal__btn-secondary:hover {

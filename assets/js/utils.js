@@ -34,7 +34,7 @@ export function ScrollReveal() {
 // Pour le scrollSmouth
 const lenis = new Lenis({
     autoRaf: true,
-    lerp: 0.05,
+    lerp: 0.07,
     smoothWheel: true,
     wheelMultiplier: 0.9
 });
