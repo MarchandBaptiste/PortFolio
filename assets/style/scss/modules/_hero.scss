@@ -1,7 +1,6 @@
 @use "../mixins/index" as m;
 @use "../abstracts/index" as v;
 
-/* HERO */
 .l-hero {
   min-height: 100vh;
   display: flex;
@@ -38,6 +37,27 @@
     @include m.respond-to(md) {
       width: clamp(200px, 22vw, 300px);
     }
+  }
+
+  &__btn-primary {
+    @include m.btn-primary;
+  }
+
+  &__social-icons {
+    display: flex;
+    gap: 12px;
+  }
+
+  &__icon-btn {
+    @include m.icon-btn;
+  }
+
+  &__logo-link {
+    width: v.$spacing-lg;
+    height: v.$spacing-lg;
+    object-fit: contain;
+    opacity: 0.9;
+    fill: var(--bg);
   }
 
   &__img-pp {

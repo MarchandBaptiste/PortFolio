@@ -16,6 +16,15 @@
     align-items: center;
   }
 
+  &__btn-primary {
+    @include m.btn-primary;
+    --btn-fill: var(--modal-bg);
+  }
+
+  &__btn-secondary {
+    @include m.btn-secondary;
+  }
+
   &__content {
     background: var(--modal-bg);
     width: 100%;
