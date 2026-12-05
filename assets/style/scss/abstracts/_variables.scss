@@ -1,15 +1,11 @@
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
-
-  /* Couleurs principales */
   --orange-rgb: 231, 121, 41;
   --orange: rgb(var(--orange-rgb));
   --orange-dark: rgb(163, 43, 43);
   --orange-dim: rgba(var(--orange-rgb), 0.08);
   --gradient: linear-gradient(90deg, var(--orange), var(--orange-dark));
-
-  /* Fonds */
   --bg: #080808;
   --card: #111111;
   --header-bg: rgba(8, 8, 8, 0.7);
@@ -18,15 +14,11 @@
   --modal-bg: #141414;
   --overlay: rgba(0, 0, 0, 0.85);
   --close-bg: rgba(0, 0, 0, 0.55);
-
-  /* Textes */
   --text: #f5f0ea;
   --text-soft: rgba(245, 240, 234, 0.6);
   --muted: rgba(255, 255, 255, 0.45);
   --footer-text: rgba(255, 255, 255, 0.25);
   --footer-link: rgba(255, 255, 255, 0.3);
-
-  /* Bordures et effets */
   --border: rgba(255, 255, 255, 0.07);
   --ring: rgba(255, 255, 255, 0.03);
   --sheet-shadow: rgba(255, 255, 255, 0.06);
@@ -36,8 +28,6 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-
-  /* Fonds */
   --bg: #fffafa;
   --card: #ffffff;
   --header-bg: rgba(255, 250, 250, 0.68);
@@ -46,15 +36,11 @@
   --modal-bg: #ffffff;
   --overlay: rgba(0, 0, 0, 0.55);
   --close-bg: rgba(255, 255, 255, 0.75);
-
-  /* Textes */
   --text: #080808;
   --text-soft: rgba(8, 8, 8, 0.65);
   --muted: rgba(0, 0, 0, 0.55);
   --footer-text: rgba(0, 0, 0, 0.4);
   --footer-link: rgba(0, 0, 0, 0.45);
-
-  /* Bordures et effets */
   --border: rgba(0, 0, 0, 0.08);
   --ring: rgba(0, 0, 0, 0.04);
   --sheet-shadow: rgba(0, 0, 0, 0.1);
