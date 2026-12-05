@@ -1,0 +1,42 @@
+@use "../mixins/index" as m;
+@use "../abstracts/index" as v;
+
+.l-footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 6vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+
+  @include m.respond-to(md) {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+.footer {
+  font-size: 0.7rem;
+  color: var(--footer-text);
+  letter-spacing: 0.08em;
+
+  &__links {
+    display: flex;
+    gap: 24px;
+  }
+
+  &__link {
+    font-family: v.$font-secondary;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--footer-link);
+    transition: color 0.3s;
+
+    &:hover {
+      color: var(--orange);
+    }
+  }
+}

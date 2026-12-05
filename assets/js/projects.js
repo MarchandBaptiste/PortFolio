@@ -116,7 +116,7 @@ function renderProjects(list) {
   container.innerHTML = "";
 
   if (!list || list.length === 0) {
-    container.innerHTML = `<p class="empty-message">Aucun projet à afficher.</p>`;
+    container.innerHTML = `<p class="projects__empty-message">Aucun projet à afficher.</p>`;
     return;
   }
 
@@ -132,14 +132,14 @@ function renderProjects(list) {
       : "";
 
     card.innerHTML = `
-      <div class="card-img-wrapper">
-        <img src="${project.image}" alt="${project.title}" loading="lazy">
+      <div class="project-card__img-wrapper">
+        <img src="${project.image}" alt="${project.title}" decoding="async" loading="lazy" width="1200" height="900">
       </div>
-      <div class="project-description">
-        ${techBadgesHTML ? `<div class="project-techs">${techBadgesHTML}</div>` : ""}
+      <div class="project-card__description">
+        ${techBadgesHTML ? `<div class="project-card__techs">${techBadgesHTML}</div>` : ""}
         <h3>${project.title}</h3>
         ${shortDescription ? `<p>${shortDescription}</p>` : ""}
-        <span class="project-cta">Voir le projet →</span>
+        <span class="project-card__cta">Voir le projet →</span>
       </div>
     `;
 
@@ -182,7 +182,7 @@ async function loadProjects() {
     renderProjects(projectsData);
   } catch (error) {
     console.error("Erreur chargement projets :", error);
-    container.innerHTML = `<p class="empty-message">Impossible de charger les projets.</p>`;
+    container.innerHTML = `<p class="projects__empty-message">Impossible de charger les projets.</p>`;
   }
 }
 
@@ -192,8 +192,8 @@ export function Projects() {
 
   modal = document.getElementById("project-modal");
   closeBtn = document.getElementById("close-modal");
-  sheet = document.querySelector(".modal-content");
-  filterButtons = document.querySelectorAll(".filter-btn");
+  sheet = document.querySelector(".modal__content");
+  filterButtons = document.querySelectorAll(".projects__filter-btn");
 
   closeBtn?.addEventListener("click", closeModal);
   modal?.addEventListener("click", (event) => {
