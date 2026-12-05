@@ -24,6 +24,7 @@ export function Logo3D() {
   let model = null;
   let isSpinning = false;
   let targetRotation = 0;
+  let needsRender = true;
   const loader = new GLTFLoader();
   loader.load(
     MODEL_URL,
@@ -31,7 +32,8 @@ export function Logo3D() {
       model = gltf.scene;
       scene.add(model);
       // GLB est prêt
-      container.classList.add("header__is-loaded");
+      needsRender = true;
+      container.classList.add("is-loaded");
     },
     undefined,
     (error) => {
@@ -56,6 +58,7 @@ export function Logo3D() {
     if (model) {
       const base = Math.max(model.rotation.y, targetRotation);
       targetRotation = Math.ceil(base / TWO_PI) * TWO_PI + TWO_PI;
+      needsRender = true;
     }
   });
 
@@ -65,24 +68,31 @@ export function Logo3D() {
     renderer.setSize(width, height);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    needsRender = true;
   });
 
   function animate() {
     requestAnimationFrame(animate);
+    let moving = false;
 
     if (model) {
       if (isSpinning) {
         model.rotation.y += 0.07;
         targetRotation = model.rotation.y;
+        moving = true;
       } else if (model.rotation.y < targetRotation) {
         model.rotation.y = Math.min(model.rotation.y + 0.1, targetRotation);
+        moving = true;
         if (model.rotation.y === targetRotation) {
           model.rotation.y = 0;
           targetRotation = 0;
         }
       }
     }
-    renderer.render(scene, camera);
+    if (moving || needsRender) {
+      renderer.render(scene, camera);
+      needsRender = false;
+    }
   }
 
   animate();

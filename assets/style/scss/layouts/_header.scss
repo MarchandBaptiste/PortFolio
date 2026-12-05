@@ -24,6 +24,16 @@
   width: 65px;
   height: 65px;
   position: relative;
+
+  &.is-loaded {
+    .header__logo-preview {
+      display: none;
+    }
+
+    .header__logo-canvas {
+      display: block;
+    }
+  }
 }
 
 .header {
@@ -42,15 +52,6 @@
     height: 100%;
   }
 
-  &__is-loaded {
-    .header__logo-preview {
-      display: none;
-    }
-
-    &__logo-canvas {
-      display: block;
-    }
-  }
   &__items {
     display: flex;
     gap: v.$spacing-md;
