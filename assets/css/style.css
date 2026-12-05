@@ -405,10 +405,11 @@ header {
 }
 
 .logo-link {
-  width: 22px;
-  height: 22px;
+  width: 2rem;
+  height: 2rem;
   object-fit: contain;
   opacity: 0.9;
+  fill: var(--bg);
 }
 
 /* PROJECTS */
