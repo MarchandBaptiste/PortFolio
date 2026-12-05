@@ -295,3 +295,31 @@ document.addEventListener("DOMContentLoaded", () => {
       container.innerHTML = `<p class="empty-message">Impossible de charger les projets.</p>`;
     });
 });
+
+
+const root = document.documentElement;
+const themeButtons = document.querySelectorAll(".toggle [data-theme]");
+
+function applyTheme(mode) {
+  root.setAttribute("data-theme", mode);
+
+  themeButtons.forEach((btn) => {
+    const isActive = btn.dataset.theme === mode;
+    btn.classList.toggle("is-active", isActive);
+    btn.setAttribute("aria-pressed", String(isActive));
+  });
+}
+
+themeButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const mode = btn.dataset.theme;
+    applyTheme(mode);
+
+    try {
+      localStorage.setItem("theme", mode);
+    } catch (e) {
+    }
+  });
+});
+
+applyTheme(root.getAttribute("data-theme") || "dark");
