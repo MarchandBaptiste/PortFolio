@@ -1,0 +1,137 @@
+@use "../mixins/index" as m;
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 90px 5vw 0;
+  position: relative;
+  overflow: hidden;
+
+  @include m.respond-to(md) {
+    padding: 100px 6vw 0;
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+
+    @include m.respond-to(md) {
+      flex-direction: row;
+      gap: clamp(3rem, 8vw, 8rem);
+    }
+  }
+
+  &__content {
+    flex: 1;
+  }
+
+  &__name {
+    font-family: "Syne", sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.2s forwards;
+
+    @include m.respond-to(md) {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+    }
+  }
+
+  &__bio {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-soft);
+    max-width: 500px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.5s forwards;
+  }
+
+  &__skills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 36px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.65s forwards;
+
+    @include m.respond-to(md) {
+      justify-content: flex-start;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s forwards;
+
+    @include m.respond-to(md) {
+      flex-direction: row;
+      gap: 20px;
+    }
+  }
+}
+
+/* Photo */
+.photo-wrapper {
+  width: 140px;
+
+  @include m.respond-to(md) {
+    width: clamp(200px, 22vw, 300px);
+  }
+}
+
+.img-pp {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 16px;
+  display: block;
+  filter: grayscale(15%);
+  transition: filter 0.4s;
+
+  &:hover {
+    filter: grayscale(0%);
+  }
+}
+
+.name-accent {
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.skill-chip {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  background: var(--chip-bg);
+  transition:
+    border-color 0.3s,
+    color 0.3s;
+
+  &:hover {
+    border-color: rgba(var(--orange-rgb), 0.4);
+    color: var(--text);
+  }
+}
