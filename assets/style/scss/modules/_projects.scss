@@ -4,19 +4,6 @@
 .projects {
   padding: 100px 6vw;
 
-  .js & {
-    opacity: 0;
-    transform: translateY(40px);
-    transition:
-      opacity 0.8s ease,
-      transform 0.8s ease;
-
-    &.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
   &__section-header {
     margin-bottom: 48px;
   }
