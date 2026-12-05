@@ -165,16 +165,16 @@
       </section>
 
       <section id="projects" class="projects">
-        <div class="section-header">
-          <span class="section-tag">— Mes réalisations</span>
-          <h2 class="section-title">Projets</h2>
+        <div class="projects__section-header">
+          <span class="projects__section-tag">— Mes réalisations</span>
+          <h2 class="projects__section-title">Projets</h2>
         </div>
-        <div class="filters" aria-label="Filtrer les projets">
-          <button class="filter-btn active" data-type="all">Tous</button>
-          <button class="filter-btn" data-type="dev">Développement</button>
-          <button class="filter-btn" data-type="design">Design</button>
+        <div class="projects__filters" aria-label="Filtrer les projets">
+          <button class="projects__filter-btn active" data-type="all">Tous</button>
+          <button class="fprojects__ilter-btn" data-type="dev">Développement</button>
+          <button class="projects__filter-btn" data-type="design">Design</button>
         </div>
-        <div id="projects-container" class="project-grid"></div>
+        <div id="projects-container" class="projects__project-grid"></div>
       </section>
       <div
         id="project-modal"
@@ -184,35 +184,35 @@
         aria-labelledby="modal-title"
         style="display: none"
       >
-        <div class="modal-content">
-          <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="modal__content">
+          <div class="modal__sheet-handle" aria-hidden="true"></div>
           <button
             id="close-modal"
-            class="close-modal"
+            class="modal__close-modal"
             type="button"
             aria-label="Fermer"
           >
             ✖
           </button>
-          <div class="modal-media">
+          <div class="modal__media">
             <img id="modal-img" alt="" />
           </div>
-          <div class="modal-body">
-            <p id="modal-tag" class="modal-tag"></p>
-            <h2 id="modal-title"></h2>
-            <p id="modal-desc" class="modal-desc"></p>
-            <div class="modal-techs" id="modal-techs"></div>
-            <div class="modal-links">
+          <div class="modal__modal-body">
+            <p id="modal-tag" class="modal__tag"></p>
+            <h2 id="modal-title" class="modal__title"></h2>
+            <p id="modal-desc" class="modal__desc"></p>
+            <div class="modal__techs" id="modal-techs"></div>
+            <div class="modal__links">
               <a
                 id="modal-code"
-                class="btn-secondary"
+                class="modal__btn-secondary"
                 target="_blank"
                 rel="noopener noreferrer"
                 >Code source</a
               >
               <a
                 id="modal-demo"
-                class="btn-primary"
+                class="modal__btn-primary"
                 target="_blank"
                 rel="noopener noreferrer"
                 >Voir en ligne</a
@@ -223,22 +223,24 @@
       </div>
     </main>
 
-    <footer>
-      <span>© 2026 Marchand Baptiste</span>
-      <div class="footer-links">
+    <footer class="footer l-footer">
+      <span class="footer__legal">© 2026 Marchand Baptiste</span>
+      <div class="footer__links">
         <a
           href="https://github.com/MarchandBaptiste"
           target="_blank"
           rel="noopener noreferrer"
+          class="footer__link"
           >GitHub</a
         >
         <a
           href="https://www.linkedin.com/in/baptiste-marchand-35b027397/"
           target="_blank"
           rel="noopener noreferrer"
+          class="footer__link"
           >LinkedIn</a
         >
-        <a href="mailto:baptistemarchand2007@gmail.com">Email</a>
+        <a href="mailto:baptistemarchand2007@gmail.com" class="footer__link">Email</a>
       </div>
     </footer>
   </body>
