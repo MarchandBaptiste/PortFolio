@@ -62,10 +62,6 @@
   color: white;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   background-color: var(--bg);
   color: var(--text);
@@ -80,6 +76,19 @@ button {
   background: none;
   border: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 @keyframes fadeUp {
@@ -135,6 +144,12 @@ button {
   height: 65px;
   position: relative;
 }
+#logo-3d.is-loaded .header__logo-preview {
+  display: none;
+}
+#logo-3d.is-loaded .header__logo-canvas {
+  display: block;
+}
 
 .header__logo-preview {
   display: block;
@@ -148,12 +163,6 @@ button {
   display: none;
   width: 100%;
   height: 100%;
-}
-.header__is-loaded .header__logo-preview {
-  display: none;
-}
-.header__is-loaded__logo-canvas {
-  display: block;
 }
 .header__items {
   display: flex;
@@ -450,15 +459,6 @@ button {
 
 .projects {
   padding: 100px 6vw;
-}
-.js .projects {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-.js .projects.visible {
-  opacity: 1;
-  transform: translateY(0);
 }
 .projects__section-header {
   margin-bottom: 48px;

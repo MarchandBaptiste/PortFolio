@@ -11,26 +11,6 @@ export function renderTechBadges(techBadges) {
     .join("");
 }
 
-/**
- * Permet une appartition du contenue au scroll
- */
-export function ScrollReveal() {
-  const targets = document.querySelectorAll(".projects");
-  if (!targets.length) return;
-
-  function checkVisibility() {
-    targets.forEach((el) => {
-      if (el.getBoundingClientRect().top < window.innerHeight * 0.85) {
-        el.classList.add("visible");
-      }
-    });
-  }
-
-  window.addEventListener("scroll", checkVisibility, { passive: true });
-  window.addEventListener("load", checkVisibility);
-  checkVisibility();
-}
-
 // Pour le scrollSmouth
 const lenis = new Lenis({
     autoRaf: true,

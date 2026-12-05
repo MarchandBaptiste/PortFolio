@@ -5,10 +5,6 @@
   color: white;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   background-color: var(--bg);
   color: var(--text);
@@ -25,15 +21,15 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
-// html.lenis,
-// html.lenis body {
-//     height: auto;
-// }
+html.lenis,
+html.lenis body {
+    height: auto;
+}
 
-// .lenis.lenis-smooth {
-//     scroll-behavior: auto !important;
-// }
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
 
-// .lenis.lenis-stopped {
-//     overflow: hidden;
-// }
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
