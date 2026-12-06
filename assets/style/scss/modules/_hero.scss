@@ -139,22 +139,22 @@
       gap: 20px;
     }
   }
-}
 
-.skill__chip {
-  padding: 6px 14px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  background: var(--chip-bg);
-  transition:
-    border-color 0.3s,
-    color 0.3s;
-
-  &:hover {
-    border-color: rgba(var(--orange-rgb), 0.4);
-    color: var(--text);
+  &__skill--chip {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    background: var(--chip-bg);
+    transition:
+      border-color 0.3s,
+      color 0.3s;
+  
+    &:hover {
+      border-color: rgba(var(--orange-rgb), 0.4);
+      color: var(--text);
+    }
   }
 }

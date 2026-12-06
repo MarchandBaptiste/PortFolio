@@ -1,0 +1,130 @@
+@use "../abstracts/index" as v;
+
+.kanban {
+  padding: 100px 6vw;
+
+  &__section-header {
+    margin-bottom: 48px;
+  }
+  &__section-tag {
+    display: block;
+    font-family: "Syne", sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+
+  &__section-title {
+    font-family: v.$font-secondary;
+    font-size: clamp(1.8rem, 4vw, v.$spacing-xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  &__table {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: v.$spacing-md;
+    width: 100%;
+  }
+
+  &__column {
+    min-width: 0;
+    padding: v.$spacing-md;
+    background: var(--chip-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-md;
+  }
+
+  &__title {
+    font-family: v.$font-primary;
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  &__card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-sm;
+    padding: v.$spacing-md;
+    transition:
+      border-color 0.3s,
+      transform 0.3s;
+
+    &:hover {
+      border-color: rgba(var(--orange-rgb), 0.4);
+      transform: translateY(-4px);
+      box-shadow:
+        0 16px 40px var(--shadow),
+        0 0 0 1px rgba(var(--orange-rgb), 0.1);
+    }
+  }
+
+  &__card-title {
+    color: var(--text);
+    font-family: v.$font-primary;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  &__content {
+    margin: 0;
+    color: var(--text-soft);
+    font-family: v.$font-primary;
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+
+  &__list {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+
+  &__code {
+    max-width: 100%;
+    overflow-x: auto;
+    padding: v.$spacing-sm;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.7rem;
+    line-height: 1.7;
+    color: var(--text-soft);
+  }
+
+  code {
+    font-family: monospace;
+  }
+
+  &__link {
+    align-self: flex-start;
+    color: var(--orange);
+    font-size: 0.85rem;
+    transition: color v.$transition-fast;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  @media (max-width: 768px) {
+    &__table {
+      grid-template-columns: 1fr;
+    }
+  }
+}

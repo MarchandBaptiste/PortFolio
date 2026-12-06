@@ -441,8 +441,7 @@ html.lenis body {
     gap: 20px;
   }
 }
-
-.skill__chip {
+.hero__skill--chip {
   padding: 6px 14px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -452,7 +451,7 @@ html.lenis body {
   background: var(--chip-bg);
   transition: border-color 0.3s, color 0.3s;
 }
-.skill__chip:hover {
+.hero__skill--chip:hover {
   border-color: rgba(var(--orange-rgb), 0.4);
   color: var(--text);
 }
@@ -608,6 +607,116 @@ html.lenis body {
   border-radius: 999px;
   color: var(--orange);
   background: var(--chip-bg);
+}
+
+.kanban {
+  padding: 100px 6vw;
+}
+.kanban__section-header {
+  margin-bottom: 48px;
+}
+.kanban__section-tag {
+  display: block;
+  font-family: "Syne", sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 12px;
+}
+.kanban__section-title {
+  font-family: "Syne", sans-serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.kanban__table {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+  width: 100%;
+}
+.kanban__column {
+  min-width: 0;
+  padding: 1rem;
+  background: var(--chip-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.kanban__title {
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.95rem;
+  margin: 0;
+}
+.kanban__card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.kanban__card:hover {
+  border-color: rgba(var(--orange-rgb), 0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px var(--shadow), 0 0 0 1px rgba(var(--orange-rgb), 0.1);
+}
+.kanban__card-title {
+  color: var(--text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.kanban__content {
+  margin: 0;
+  color: var(--text-soft);
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+.kanban__list {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+.kanban__code {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.5rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.7rem;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+.kanban code {
+  font-family: monospace;
+}
+.kanban__link {
+  align-self: flex-start;
+  color: var(--orange);
+  font-size: 0.85rem;
+  transition: color 0.2s ease;
+}
+.kanban__link:hover {
+  text-decoration: underline;
+}
+@media (max-width: 768px) {
+  .kanban__table {
+    grid-template-columns: 1fr;
+  }
 }
 
 .modal {
