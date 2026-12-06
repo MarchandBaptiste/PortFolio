@@ -43,10 +43,10 @@
       <nav aria-label="Navigation principale">
         <ul class="header__items">
           <li class="header__item">
-            <a href="#about" class="header__link">À propos</a>
+            <a href="#projects" class="header__link">Projets</a>
           </li>
           <li class="header__item">
-            <a href="#projects" class="header__link">Projets</a>
+            <a href="#about" class="header__link">À propos</a>
           </li>
         </ul>
       </nav>
@@ -89,7 +89,7 @@
     </header>
 
     <main>
-      <section class="hero l-hero" id="about">
+      <section class="hero l-hero">
         <div class="hero__inner">
           <div class="hero__photo-wrapper">
             <img
@@ -184,6 +184,7 @@
 
       <section id="projects" class="projects">
         <div class="projects__section-header">
+          <span class="projects__section-tag">— Mes réalisations</span>
           <h2 class="projects__section-title">Projets</h2>
         </div>
         <div class="projects__filters" aria-label="Filtrer les projets">
@@ -199,6 +200,145 @@
         </div>
         <div id="projects-container" class="projects__project-grid"></div>
       </section>
+
+      <section class="kanban l-kanban" id="about">
+        <div class="kanban__section-header">
+          <span class="kanban__section-tag">— Mon Kanban</span>
+          <h2 class="kanban__section-title">À propos</h2>
+        </div>
+
+        <div class="kanban__table">
+          <div class="kanban__column">
+            <h3 class="kanban__title">À venir</h3>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">
+                Refonte du site web de mon club de tir à l'arc
+              </h4>
+              <p class="kanban__content">
+                Modernisation de l'interface et amélioration de l'expérience
+                utilisateur. Le tout en CMS avec champs ACF afin de permettre
+                une mise à jour simplifiée.
+              </p>
+            </article>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">
+                Prochaines technologies à explorer
+              </h4>
+              <pre class="kanban__code"><code>COMPÉTENCES/
+├── E-COMMERCE/
+│   ├── PrestaShop
+│   └── WordPress avancé
+├── DÉVELOPPEMENT/
+│   ├── React JS
+│   └── Symfony
+├── DÉVELOPPEMENT 3D/
+│   └── Unity
+├── DEVOPS/
+│   └── Docker
+├── QUALITÉ ET SÉCURITÉ/
+│   ├── Normes et accessibilité
+│   └── Cybersécurité et audit
+└── INTELLIGENCE ARTIFICIELLE/</code></pre>
+            </article>
+          </div>
+
+          <div class="kanban__column">
+            <h3 class="kanban__title">En cours</h3>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">Recherche d'entreprise</h4>
+              <p class="kanban__content">
+                Recherche d'opportunités professionnelles pour développer mes
+                compétences et participer à des projets concrets.
+              </p>
+            </article>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">Veille technique</h4>
+              <ul class="kanban__list">
+                <li class="kanban__item">Intelligence artificielle</li>
+                <li class="kanban__item">Protocoles MCP</li>
+                <li class="kanban__item">Évolutions du développement web</li>
+              </ul>
+            </article>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">Kusmi Soda</h4>
+              <p class="kanban__content">
+                Développement d'une vitrine web immersive intégrant de la 3D.
+              </p>
+              <a
+                href="https://github.com/MarchandBaptiste/Kusmi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="kanban__link"
+              >
+                Voir le dépôt →
+              </a>
+            </article>
+          </div>
+
+          <div class="kanban__column">
+            <h3 class="kanban__title">Terminé</h3>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">
+                Stage - Premier pas en entreprise
+              </h4>
+              <ul class="kanban__list">
+                <li class="kanban__item">Réalisation d'un MCP fonctionnel.</li>
+                <li class="kanban__item">
+                  Rédaction de sa documentation technique.
+                </li>
+              </ul>
+            </article>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">Michelle Bouillon</h4>
+              <p class="kanban__content">
+                Conception et intégration d'une landing page pour un site de
+                restaurant.
+              </p>
+            </article>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">PiggyBank</h4>
+              <p class="kanban__content">
+                Conception sur Figma d'une application mobile de gestion
+                bancaire. Intégration React prévue.
+              </p>
+            </article>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">Intégration de maquettes</h4>
+              <ul class="kanban__list">
+                <li class="kanban__item">Projets Frontend Mentor</li>
+                <li class="kanban__item">Bon Appétit</li>
+                <li class="kanban__item">Trombinoscope</li>
+                <li class="kanban__item">Logitech G - LIGHTSYNC</li>
+              </ul>
+            </article>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">Le Cadran Libre</h4>
+              <p class="kanban__content">
+                Apporter un regard design et développement sur un site existant.
+              </p>
+              <a
+                href="https://lecadranlibre.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="kanban__link"
+              >
+                Voir le site →
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <div
         id="project-modal"
         class="modal"
