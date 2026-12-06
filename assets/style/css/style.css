@@ -441,8 +441,7 @@ html.lenis body {
     gap: 20px;
   }
 }
-
-.skill__chip {
+.hero__skill--chip {
   padding: 6px 14px;
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -452,7 +451,7 @@ html.lenis body {
   background: var(--chip-bg);
   transition: border-color 0.3s, color 0.3s;
 }
-.skill__chip:hover {
+.hero__skill--chip:hover {
   border-color: rgba(var(--orange-rgb), 0.4);
   color: var(--text);
 }
@@ -462,15 +461,6 @@ html.lenis body {
 }
 .projects__section-header {
   margin-bottom: 48px;
-}
-.projects__section-tag {
-  display: block;
-  font-family: "Syne", sans-serif;
-  font-size: 0.68rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--orange);
-  margin-bottom: 12px;
 }
 .projects__section-title {
   font-family: "Syne", sans-serif;

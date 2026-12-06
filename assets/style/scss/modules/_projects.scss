@@ -8,16 +8,6 @@
     margin-bottom: 48px;
   }
 
-  &__section-tag {
-    display: block;
-    font-family: v.$font-secondary;
-    font-size: 0.68rem;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--orange);
-    margin-bottom: 12px;
-  }
-
   &__section-title {
     font-family: v.$font-secondary;
     font-size: clamp(1.8rem, 4vw, v.$spacing-xl);
