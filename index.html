@@ -43,10 +43,10 @@
       <nav aria-label="Navigation principale">
         <ul class="header__items">
           <li class="header__item">
-            <a href="#about" class="header__link">À propos</a>
+            <a href="#projects" class="header__link">Projets</a>
           </li>
           <li class="header__item">
-            <a href="#projects" class="header__link">Projets</a>
+            <a href="#about" class="header__link">À propos</a>
           </li>
         </ul>
       </nav>
@@ -89,7 +89,7 @@
     </header>
 
     <main>
-      <section class="hero l-hero" id="about">
+      <section class="hero l-hero">
         <div class="hero__inner">
           <div class="hero__photo-wrapper">
             <img
@@ -104,24 +104,25 @@
               MARCHAND<br /><span class="hero__name-accent">Baptiste</span>
             </h1>
             <p class="hero__bio">
-              Passionné par le développement et les technologies, j'aime coder
-              et explorer de nouvelles solutions pour créer des projets
-              innovants. La curiosité et la créativité sont au cœur de ma
-              démarche.
+              Étudiant en développement. J'adopte une approche Full-Stack
+              orientée efficacité, maintenabilité et expérience utilisateur,
+              avec une attention particulière au design. Autonome et rigoureux,
+              j'aime apprendre des autres et progresser en équipe.
             </p>
             <div class="hero__skills">
-              <span class="skill__chip">Python</span>
-              <span class="skill__chip">JavaScript</span>
-              <span class="skill__chip">SQL</span>
-              <span class="skill__chip">Git</span>
-              <span class="skill__chip">PHP</span>
+              <span class="hero__skill--chip">Python</span>
+              <span class="hero__skill--chip">JavaScript</span>
+              <span class="hero__skill--chip">SQL</span>
+              <span class="hero__skill--chip">Git</span>
+              <span class="hero__skill--chip">PHP</span>
+              <span class="hero__skill--chip">Java</span>
             </div>
             <div class="hero__actions">
               <a
                 href="./assets/download/CV_Baptiste_Marchand.pdf"
                 class="hero__btn-primary"
                 download
-                >My Resume</a
+                >Télécharger mon CV</a
               >
               <div class="hero__social-icons">
                 <a
@@ -197,6 +198,142 @@
         </div>
         <div id="projects-container" class="projects__project-grid"></div>
       </section>
+
+      <section class="kanban l-kanban" id="about">
+        <div class="kanban__section-header">
+          <span class="kanban__section-tag">— Mon Kanban</span>
+          <h2 class="kanban__section-title">À propos</h2>
+        </div>
+
+        <div class="kanban__table">
+          <div class="kanban__column">
+            <h3 class="kanban__title">À venir</h3>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">
+                Refonte du site web de mon club de tir à l'arc
+              </h4>
+              <p class="kanban__content">
+                Modernisation de l'interface et amélioration de l'expérience
+                utilisateur. Le tout en CMS avec champs ACF afin de permettre
+                une mise à jour simplifiée.
+              </p>
+            </article>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">
+                Prochaines technologies à explorer
+              </h4>
+              <pre class="kanban__code"><code>COMPÉTENCES/
+├── E-COMMERCE/
+│   ├── PrestaShop
+│   └── WordPress avancé
+├── FRAMEWORK/
+│   ├── React JS
+│   └── Symfony
+├── DÉVELOPPEMENT 3D/
+│   └── Unity
+├── DEVOPS/
+│   └── Docker
+├── QUALITÉ ET SÉCURITÉ/
+│   ├── Normes et accessibilité
+│   └── Cybersécurité et audit
+└── INTELLIGENCE ARTIFICIELLE/</code></pre>
+            </article>
+          </div>
+
+          <div class="kanban__column">
+            <h3 class="kanban__title">En cours</h3>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">Recherche d'entreprise</h4>
+              <p class="kanban__content">
+                Recherche d'opportunités professionnelles pour développer mes
+                compétences et participer à des projets concrets.
+              </p>
+            </article>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">Veille technique</h4>
+              <ul class="kanban__list">
+                <li class="kanban__item">Intelligence artificielle</li>
+                <li class="kanban__item">Protocoles MCP</li>
+                <li class="kanban__item">Évolutions du développement web</li>
+                <li class="kanban__item">Three.js</li>
+              </ul>
+            </article>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">Kusmi Soda</h4>
+              <p class="kanban__content">
+                Développement d'une vitrine web immersive intégrant de la 3D
+                avec Three.js
+              </p>
+              <a
+                href="https://github.com/MarchandBaptiste/Kusmi"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="kanban__link"
+              >
+                Voir le dépôt →
+              </a>
+            </article>
+          </div>
+
+          <div class="kanban__column">
+            <h3 class="kanban__title">Terminé</h3>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">
+                Stage - Premier pas en entreprise
+              </h4>
+              <ul class="kanban__list">
+                <li class="kanban__item">
+                  Serveur MCP en Python pour les agents IA, environ 80 % de
+                  tokens économisés.
+                </li>
+                <li class="kanban__item">
+                  Site de documentation avec Astro Starlight sur un index
+                  partagé.
+                </li>
+              </ul>
+            </article>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">Design Figma</h4>
+              <p class="kanban__content">
+                Maquettes et prototypes d'interfaces web et mobile.
+              </p>
+            </article>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">Développement web</h4>
+              <p class="kanban__content">
+                CRUD en PHP avec PDO, intégration HTML, CSS, SCSS et JavaScript.
+              </p>
+            </article>
+
+            <article class="kanban__card">
+              <h4 class="kanban__card-title">Le Cadran Libre</h4>
+              <ul class="kanban__list">
+                <li class="kanban__item">Recherche de bugs</li>
+                <li class="kanban__item">Amélioration du design</li>
+                <li class="kanban__item">Conseils</li>
+                <li class="kanban__item">Création d'un MCP pour Claude Code</li>
+              </ul>
+              <a
+                href="https://lecadranlibre.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="kanban__link"
+              >
+                Voir le site →
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <div
         id="project-modal"
         class="modal"
