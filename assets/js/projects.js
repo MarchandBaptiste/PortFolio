@@ -2,10 +2,13 @@ import { renderTechBadges } from "./utils.js";
 
 const PROJECTS_URL = "./assets/json/projects.json";
 const desktopQuery = window.matchMedia("(min-width: 768px)");
-
+const show_IDS = [2, 10, 11];
+let activeFilter = "all";
+let showAllProjects = false;
 let projectsData = [];
 let container = null;
 let filterButtons = [];
+let showAllBtn = null;
 let modal = null;
 let closeBtn = null;
 let sheet = null;
@@ -112,6 +115,16 @@ function SheetDrag() {
   });
 }
 
+function getVisibleProjects() {
+  if (activeFilter !== "all") {
+    return projectsData.filter((project) => project.type === activeFilter);
+  }
+
+  return showAllProjects
+    ? projectsData
+    : projectsData.filter((project) => show_IDS.includes(project.id));
+}
+
 function renderProjects(list) {
   container.innerHTML = "";
 
@@ -139,7 +152,7 @@ function renderProjects(list) {
         ${techBadgesHTML ? `<div class="project-card__techs">${techBadgesHTML}</div>` : ""}
         <h3>${project.title}</h3>
         ${shortDescription ? `<p>${shortDescription}</p>` : ""}
-        <span class="project-card__cta">Voir le projet →</span>
+        <span class="project-card__cta">Découvrir le projet →</span>
       </div>
     `;
 
@@ -161,13 +174,27 @@ function setActiveFilter(type) {
   });
 }
 
-function applyFilter(type) {
-  const list =
-    type === "all"
-      ? projectsData
-      : projectsData.filter((project) => project.type === type);
+function updateShowAllButton() {
+  if (!showAllBtn) return;
 
-  renderProjects(list);
+  showAllBtn.hidden = activeFilter !== "all";
+  showAllBtn.textContent = showAllProjects ? "Voir moins" : "Tout afficher";
+  showAllBtn.setAttribute("aria-expanded", String(showAllProjects));
+}
+
+function applyFilter(type) {
+  activeFilter = type;
+  setActiveFilter(type);
+  renderProjects(getVisibleProjects());
+  updateShowAllButton();
+}
+
+function toggleShowAll() {
+  showAllProjects = !showAllProjects;
+  activeFilter = "all";
+  setActiveFilter("all");
+  renderProjects(getVisibleProjects());
+  updateShowAllButton();
 }
 
 async function loadProjects() {
@@ -179,10 +206,12 @@ async function loadProjects() {
     }
 
     projectsData = await response.json();
-    renderProjects(projectsData);
+    renderProjects(getVisibleProjects());
+    updateShowAllButton();
   } catch (error) {
     console.error("Erreur chargement projets :", error);
     container.innerHTML = `<p class="projects__empty-message">Impossible de charger les projets.</p>`;
+    if (showAllBtn) showAllBtn.hidden = true;
   }
 }
 
@@ -194,6 +223,7 @@ export function Projects() {
   closeBtn = document.getElementById("close-modal");
   sheet = document.querySelector(".modal__content");
   filterButtons = document.querySelectorAll(".projects__filter-btn");
+  showAllBtn = document.getElementById("projects-show-all");
 
   closeBtn?.addEventListener("click", closeModal);
   modal?.addEventListener("click", (event) => {
@@ -207,10 +237,11 @@ export function Projects() {
 
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      setActiveFilter(btn.dataset.type);
       applyFilter(btn.dataset.type);
     });
   });
+
+  showAllBtn?.addEventListener("click", toggleShowAll);
 
   loadProjects();
 }
