@@ -7,7 +7,3 @@
 
 - **Navigation**
   - Revoir la navigation en s'inspirant de celle du projet Michelle Bouillon
-
-- **Projets**
-  - Afficher uniquement les 3 projets les plus anciens
-  - Ajouter un bouton « Voir tous les projets »
