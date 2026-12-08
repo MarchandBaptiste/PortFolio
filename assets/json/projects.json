@@ -1,6 +1,6 @@
 [
   {
-    "id": 2,
+    "id": 1,
     "title": "Logo du BDE",
     "image": "./assets/img/logo-bde.webp",
     "description": "Conception du logo du Bureau des Étudiants dans le cadre d'un concours de design. Projet lauréat ayant abouti à l'adoption et à l'utilisation officielle du logo par l'association.",
@@ -14,7 +14,7 @@
     "demoLink": "https://www.figma.com/design/4i2pJPaOYDUdYdPOnx8QQM/Logo_BDE?node-id=0-1&t=w48cm1V8Qfmbj9xW-1"
   },
   {
-    "id": 3,
+    "id": 2,
     "title": "Bon Appétit",
     "image": "./assets/img/chef_dark.webp",
     "description": "Développement Front-end (HTML/CSS) d'un site vitrine pour restaurant. Le projet de groupe incluait la création complète de la charte graphique, du design UI/UX sur Figma et l'intégration du Front-end.",
@@ -28,7 +28,7 @@
     "demoLink": "https://bonappetit-corentin-baptiste.github.io/Projet-Michel-Bouillon/"
   },
   {
-    "id": 4,
+    "id": 3,
     "title": "Campus Flow",
     "image": "./assets/img/campusFlow.webp",
     "description": "Conception UX/UI complète (Figma) d'une application destinée aux étudiants. Le projet s'est concentré sur l'accessibilité et la création d'une interface utilisateur intuitive répondant aux problématiques d'un campus.",
@@ -42,7 +42,7 @@
     "demoLink": "https://www.figma.com/design/UmipPWnlVkLIaXJvKkmIc2/Campus-Flow?node-id=0-1&t=BI7dCyRz8xEmm09U-1"
   },
   {
-    "id": 5,
+    "id": 4,
     "title": "Blogr",
     "image": "./assets/img/blogr.webp",
     "description": "Reproduction d'une landing page complexe réalisée dans le cadre de mes études, sur mon temps libre. L'objectif était de valider mes compétences en intégration responsive et en manipulation du DOM.",
@@ -56,7 +56,7 @@
     "demoLink": "https://marchandbaptiste.github.io/blogr-landing-page-main/"
   },
   {
-    "id": 6,
+    "id": 5,
     "title": "Sunnyside",
     "image": "./assets/img/sunnyside.webp",
     "description": "Ce projet est une intégration de landing page réalisée sur mon temps libre. Ce challenge m'a permis de travailler spécifiquement sur la mise en page asymétrique et la gestion des grilles d'images responsives.",
@@ -70,7 +70,7 @@
     "demoLink": "https://marchandbaptiste.github.io/sunnyside-agency-landing-page/"
   },
   {
-    "id": 7,
+    "id": 6,
     "title": "Manage",
     "image": "./assets/img/manage.webp",
     "description": "Ce projet est une intégration de landing page réalisée sur mon temps libre.",
@@ -84,7 +84,7 @@
     "demoLink": "https://marchandbaptiste.github.io/manage-landing-page-master/"
   },
   {
-    "id": 8,
+    "id": 7,
     "title": "Sakila",
     "image": "./assets/img/sakila.webp",
     "description": "Projet fullstack PHP connecté à la base Sakila : catalogue de films, acteurs, données financières et magasins, avec pagination, sessions et authentification.",
@@ -98,7 +98,7 @@
     "demoLink": ""
   },
   {
-    "id": 9,
+    "id": 8,
     "title": "Trombinoscope",
     "image": "./assets/img/Trombinoscope.webp",
     "description": "Une application web de trombinoscope inspirée des Yearbooks américains. Chaque élève dispose d'une fiche avec sa photo, son nom, sa classe et sa citation personnelle. Les administrateurs peuvent gérer l'annuaire de manière entièrement dynamique.",
@@ -112,7 +112,7 @@
     "demoLink": ""
   },
   {
-    "id": 10,
+    "id": 9,
     "title": "Logitech G - LIGHTSYNC",
     "image": "./assets/img/logitech.webp",
     "description": "Intégration d’une page produit Logitech G, de la maquette Figma au code. Variables reprises en custom properties, SCSS structuré en SMACSS/BEM, pastilles de couleur générées depuis une map.",
@@ -126,7 +126,7 @@
     "demoLink": "https://marchandbaptiste.github.io/Logitech/"
   },
   {
-    "id": 11,
+    "id": 10,
     "title": "PiggyBank",
     "image": "./assets/img/PiggyBank.webp",
     "description": "PiggyBank, une application mobile dédiée à la gestion du budget familial. Réalisation nécessitant l'application de compétences UX/UI et l'utilisation de custom personnalisées.",
@@ -138,5 +138,19 @@
     "date": "",
     "codeLink": "",
     "demoLink": "https://www.figma.com/design/lUQGY5aPRqoAkL7qUvfhze/PiggyBank?node-id=0-1&t=igehOIfrfaKQtUSx-1"
+  },
+  {
+    "id": 11,
+    "title": "Speed Delivery",
+    "image": "./assets/img/SpeedDelivery.webp",
+    "description": "Développement d’une application de logistique et de traçabilité avancée en POO. Modélisation UML, gestion d’une flotte et de marchandises avec polymorphisme et downcasting, exceptions métier, et architecture basée sur les design patterns Singleton, Factory Method.",
+    "type": "dev",
+    "techBadges": ["PHP", "POO"],
+    "role": "solo",
+    "teamSize": 1,
+    "duration": "2 semaines",
+    "date": "",
+    "codeLink": "https://github.com/MarchandBaptiste/SpeedDelivery",
+    "demoLink": ""
   }
 ]
