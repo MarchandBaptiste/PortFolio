@@ -81,7 +81,7 @@
   }
 
   &__body {
-    padding: 1.6rem 0 v.$spacing-lg;
+    padding: 1.6rem 0 0;
 
     @include m.respond-to(md) {
       padding: 2 v.$spacing-lg 2.4rem;
