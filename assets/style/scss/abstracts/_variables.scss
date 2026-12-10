@@ -24,6 +24,7 @@
   --sheet-shadow: rgba(255, 255, 255, 0.06);
   --shadow: rgba(0, 0, 0, 0.4);
   --shadow-strong: rgba(0, 0, 0, 0.55);
+  --shadow-footer: rgba(255, 255, 255, 0.2);
 }
 
 :root[data-theme="light"] {
@@ -46,6 +47,7 @@
   --sheet-shadow: rgba(0, 0, 0, 0.1);
   --shadow: rgba(0, 0, 0, 0.12);
   --shadow-strong: rgba(0, 0, 0, 0.2);
+  --shadow-footer: rgba(0, 0, 0, 0.2);
 }
 
 // Typo

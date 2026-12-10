@@ -24,6 +24,7 @@
   --sheet-shadow: rgba(255, 255, 255, 0.06);
   --shadow: rgba(0, 0, 0, 0.4);
   --shadow-strong: rgba(0, 0, 0, 0.55);
+  --shadow-footer: rgba(255, 255, 255, 0.2);
 }
 
 :root[data-theme=light] {
@@ -46,6 +47,7 @@
   --sheet-shadow: rgba(0, 0, 0, 0.1);
   --shadow: rgba(0, 0, 0, 0.12);
   --shadow-strong: rgba(0, 0, 0, 0.2);
+  --shadow-footer: rgba(0, 0, 0, 0.2);
 }
 
 /* RESET */
@@ -89,22 +91,6 @@ html.lenis body {
 
 .lenis.lenis-stopped {
   overflow: hidden;
-}
-
-.l-page-wrapper {
-  position: relative;
-  z-index: 2;
-  background-color: var(--bg, #ffffff);
-  border-bottom-left-radius: 20px;
-  border-bottom-right-radius: 20px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-  overflow-x: clip;
-}
-@media screen and (min-width: 768px) {
-  .l-page-wrapper {
-    border-bottom-left-radius: 32px;
-    border-bottom-right-radius: 32px;
-  }
 }
 
 @keyframes fadeUp {
@@ -300,6 +286,22 @@ html.lenis body {
 }
 .footer__link:hover {
   color: var(--orange);
+}
+
+.l-page-wrapper {
+  position: relative;
+  z-index: 2;
+  background-color: var(--bg);
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  box-shadow: 0 12px 35px var(--shadow-footer);
+  overflow-x: clip;
+}
+@media screen and (min-width: 768px) {
+  .l-page-wrapper {
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+  }
 }
 
 .l-hero {
