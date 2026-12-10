@@ -1,6 +1,7 @@
 @use "../abstracts/index" as v;
 
 .project-card {
+  position: relative;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -10,19 +11,33 @@
   cursor: pointer;
   transition:
     border-color 0.3s,
-    transform 0.3s;
+    transform 0.3s,
+    box-shadow 0.3s;
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.3s ease;
+  }
 
   &:hover {
-    border-color: rgba(var(--orange-rgb), 0.4);
     transform: translateY(-4px);
     box-shadow:
       0 16px 40px var(--shadow),
       0 0 0 1px rgba(var(--orange-rgb), 0.1);
-
+    &::after {
+      transform: scaleX(1);
+    }
     .project-card__img-wrapper img {
       transform: scale(1.04);
     }
-
     .project-card__cta {
       transform: translateX(4px);
     }
