@@ -2,8 +2,8 @@
 
 ## À améliorer
 
-- **Animations**
+**Animations**
   - Faire tourner le logo au scroll
 
-- **Navigation**
+**Navigation**
   - Revoir la navigation en s'inspirant de celle du projet Michelle Bouillon
