@@ -274,6 +274,12 @@ html.lenis body {
   color: var(--footer-text);
   letter-spacing: 0.08em;
 }
+.footer__arrow {
+  stroke: var(--orange);
+}
+.footer.is-visible .footer__arrow {
+  animation: footerArrowIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
 .footer__links {
   display: flex;
   gap: 24px;
@@ -290,6 +296,20 @@ html.lenis body {
   color: var(--orange);
 }
 
+.js .footer__arrow {
+  opacity: 0;
+  transform: translateX(-80px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .footer__arrow {
+    opacity: 1;
+    transform: none;
+  }
+  .js .footer.is-visible .footer__arrow {
+    animation: none;
+  }
+}
 .l-page-wrapper {
   position: relative;
   z-index: 2;
