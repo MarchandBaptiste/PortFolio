@@ -12,7 +12,7 @@
   --chip-bg: rgba(255, 255, 255, 0.02);
   --img-bg: #1a1a1a;
   --modal-bg: #141414;
-  --overlay: rgba(0, 0, 0, 0.65);
+  --overlay: rgba(0, 0, 0, 0.55);
   --close-bg: rgba(0, 0, 0, 0.55);
   --text: #f5f0ea;
   --text-soft: rgba(245, 240, 234, 0.6);
@@ -89,6 +89,22 @@ html.lenis body {
 
 .lenis.lenis-stopped {
   overflow: hidden;
+}
+
+.l-page-wrapper {
+  position: relative;
+  z-index: 2;
+  background-color: var(--bg, #ffffff);
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+  overflow-x: clip;
+}
+@media screen and (min-width: 768px) {
+  .l-page-wrapper {
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+  }
 }
 
 @keyframes fadeUp {
@@ -246,8 +262,10 @@ html.lenis body {
 }
 
 .l-footer {
-  border-top: 1px solid var(--border);
-  padding: 28px 6vw;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding: 40px 6vw;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -256,6 +274,7 @@ html.lenis body {
 }
 @media screen and (min-width: 768px) {
   .l-footer {
+    padding: 48px 6vw;
     flex-direction: row;
     justify-content: space-between;
     text-align: left;
@@ -859,7 +878,7 @@ html.lenis body {
   display: none;
 }
 .modal__body {
-  padding: 1.6rem 0 2rem;
+  padding: 1.6rem 0 0;
 }
 @media screen and (min-width: 768px) {
   .modal__body {
