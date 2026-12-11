@@ -1,29 +1,33 @@
+:root {
+  --orange-rgb: 231, 121, 41;
+  --orange: rgb(var(--orange-rgb));
+  --orange-dark: rgb(220, 62, 51);
+  --orange-dim: rgba(var(--orange-rgb), 0.08);
+  --gradient: linear-gradient(90deg, var(--orange), var(--orange-dark));
+  --overlay: rgba(0, 0, 0, 0.55);
+}
+
 :root,
 :root[data-theme=dark] {
   color-scheme: dark;
-  --orange-rgb: 231, 121, 41;
-  --orange: rgb(var(--orange-rgb));
-  --orange-dark: rgb(163, 43, 43);
-  --orange-dim: rgba(var(--orange-rgb), 0.08);
-  --gradient: linear-gradient(90deg, var(--orange), var(--orange-dark));
   --bg: #080808;
   --card: #111111;
   --header-bg: rgba(8, 8, 8, 0.7);
   --chip-bg: rgba(255, 255, 255, 0.02);
   --img-bg: #1a1a1a;
   --modal-bg: #141414;
-  --overlay: rgba(0, 0, 0, 0.55);
   --close-bg: rgba(0, 0, 0, 0.55);
   --text: #f5f0ea;
   --text-soft: rgba(245, 240, 234, 0.6);
   --muted: rgba(255, 255, 255, 0.45);
-  --footer-text: rgba(255, 255, 255, 0.25);
+  --footer-text: rgba(255, 255, 255, 0.45);
   --footer-link: rgba(255, 255, 255, 0.3);
   --border: rgba(255, 255, 255, 0.07);
   --ring: rgba(255, 255, 255, 0.03);
   --sheet-shadow: rgba(255, 255, 255, 0.06);
   --shadow: rgba(0, 0, 0, 0.4);
   --shadow-strong: rgba(0, 0, 0, 0.55);
+  --shadow-footer: rgba(255, 255, 255, 0.2);
 }
 
 :root[data-theme=light] {
@@ -34,18 +38,18 @@
   --chip-bg: rgba(0, 0, 0, 0.03);
   --img-bg: #e8e2da;
   --modal-bg: #ffffff;
-  --overlay: rgba(0, 0, 0, 0.55);
   --close-bg: rgba(255, 255, 255, 0.75);
   --text: #080808;
   --text-soft: rgba(8, 8, 8, 0.65);
   --muted: rgba(0, 0, 0, 0.55);
-  --footer-text: rgba(0, 0, 0, 0.4);
+  --footer-text: rgba(0, 0, 0, 0.45);
   --footer-link: rgba(0, 0, 0, 0.45);
   --border: rgba(0, 0, 0, 0.08);
   --ring: rgba(0, 0, 0, 0.04);
   --sheet-shadow: rgba(0, 0, 0, 0.1);
   --shadow: rgba(0, 0, 0, 0.12);
   --shadow-strong: rgba(0, 0, 0, 0.2);
+  --shadow-footer: rgba(0, 0, 0, 0.2);
 }
 
 /* RESET */
@@ -89,22 +93,6 @@ html.lenis body {
 
 .lenis.lenis-stopped {
   overflow: hidden;
-}
-
-.l-page-wrapper {
-  position: relative;
-  z-index: 2;
-  background-color: var(--bg, #ffffff);
-  border-bottom-left-radius: 20px;
-  border-bottom-right-radius: 20px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-  overflow-x: clip;
-}
-@media screen and (min-width: 768px) {
-  .l-page-wrapper {
-    border-bottom-left-radius: 32px;
-    border-bottom-right-radius: 32px;
-  }
 }
 
 @keyframes fadeUp {
@@ -286,6 +274,12 @@ html.lenis body {
   color: var(--footer-text);
   letter-spacing: 0.08em;
 }
+.footer__arrow {
+  stroke: var(--orange);
+}
+.footer.is-visible .footer__arrow {
+  animation: footerArrowIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
 .footer__links {
   display: flex;
   gap: 24px;
@@ -300,6 +294,36 @@ html.lenis body {
 }
 .footer__link:hover {
   color: var(--orange);
+}
+
+.js .footer__arrow {
+  opacity: 0;
+  transform: translateX(-80px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .footer__arrow {
+    opacity: 1;
+    transform: none;
+  }
+  .js .footer.is-visible .footer__arrow {
+    animation: none;
+  }
+}
+.l-page-wrapper {
+  position: relative;
+  z-index: 2;
+  background-color: var(--bg);
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+  box-shadow: 0 12px 35px var(--shadow-footer);
+  overflow-x: clip;
+}
+@media screen and (min-width: 768px) {
+  .l-page-wrapper {
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+  }
 }
 
 .l-hero {
@@ -483,15 +507,6 @@ html.lenis body {
 .projects__section-header {
   margin-bottom: 48px;
 }
-.projects__section-tag {
-  display: block;
-  font-family: "Syne", sans-serif;
-  font-size: 0.68rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--orange);
-  margin-bottom: 12px;
-}
 .projects__section-title {
   font-family: "Syne", sans-serif;
   font-size: clamp(1.8rem, 4vw, 3rem);
@@ -581,6 +596,7 @@ html.lenis body {
 }
 
 .project-card {
+  position: relative;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -588,12 +604,26 @@ html.lenis body {
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  transition: border-color 0.3s, transform 0.3s;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.project-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.3s ease;
 }
 .project-card:hover {
-  border-color: rgba(var(--orange-rgb), 0.4);
   transform: translateY(-4px);
   box-shadow: 0 16px 40px var(--shadow), 0 0 0 1px rgba(var(--orange-rgb), 0.1);
+}
+.project-card:hover::after {
+  transform: scaleX(1);
 }
 .project-card:hover .project-card__img-wrapper img {
   transform: scale(1.04);
@@ -668,15 +698,6 @@ html.lenis body {
 .kanban__section-header {
   margin-bottom: 48px;
 }
-.kanban__section-tag {
-  display: block;
-  font-family: "Syne", sans-serif;
-  font-size: 0.68rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--orange);
-  margin-bottom: 12px;
-}
 .kanban__section-title {
   font-family: "Syne", sans-serif;
   font-size: clamp(1.8rem, 4vw, 3rem);
@@ -718,9 +739,8 @@ html.lenis body {
   transition: border-color 0.3s, transform 0.3s;
 }
 .kanban__card:hover {
-  border-color: rgba(var(--orange-rgb), 0.4);
-  transform: translateY(-4px);
-  box-shadow: 0 16px 40px var(--shadow), 0 0 0 1px rgba(var(--orange-rgb), 0.1);
+  transform: translateY(2.5px);
+  box-shadow: inset 0 2px 10px var(--shadow);
 }
 .kanban__card-title {
   color: var(--text);
@@ -758,13 +778,27 @@ html.lenis body {
   font-family: monospace;
 }
 .kanban__link {
+  position: relative;
   align-self: flex-start;
   color: var(--orange);
   font-size: 0.85rem;
+  text-decoration: none;
   transition: color 0.2s ease;
 }
-.kanban__link:hover {
-  text-decoration: underline;
+.kanban__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease;
+}
+.kanban__link:hover::after {
+  transform: scaleX(1);
 }
 @media (max-width: 768px) {
   .kanban__table {

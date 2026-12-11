@@ -34,18 +34,3 @@ html.lenis body {
 .lenis.lenis-stopped {
     overflow: hidden;
 }
-
-.l-page-wrapper {
-  position: relative;
-  z-index: 2;
-  background-color: var(--bg, #ffffff); // Votre couleur de fond de page habituelle
-  border-bottom-left-radius: 20px;
-  border-bottom-right-radius: 20px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-  overflow-x: clip;
-
-  @include m.respond-to(md) {
-    border-bottom-left-radius: 32px;
-    border-bottom-right-radius: 32px;
-  }
-}
