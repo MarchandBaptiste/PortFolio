@@ -757,8 +757,8 @@ html.lenis body {
   transition: border-color 0.3s, transform 0.3s;
 }
 .kanban__card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 40px var(--shadow), 0 0 0 1px rgba(var(--orange-rgb), 0.1);
+  transform: translateY(4px);
+  box-shadow: inset 0 3px 10px var(--shadow), 0 0 0 1px rgba(var(--orange-rgb), 0.1);
 }
 .kanban__card-title {
   color: var(--text);
