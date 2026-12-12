@@ -48,9 +48,6 @@
     flex-direction: column;
     gap: v.$spacing-sm;
     padding: v.$spacing-md;
-    transition:
-      border-color 0.3s,
-      transform 0.3s;
   }
 
   &__card-title {

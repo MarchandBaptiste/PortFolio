@@ -273,7 +273,7 @@ html.lenis body {
   letter-spacing: 0.08em;
 }
 .footer__arrow {
-  stroke: var(--orange);
+  color: var(--orange);
 }
 .footer.is-visible .footer__arrow {
   animation: footerArrowIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -293,20 +293,6 @@ html.lenis body {
   color: var(--orange);
 }
 
-.js .footer__arrow {
-  opacity: 0;
-  transform: translateX(-80px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js .footer__arrow {
-    opacity: 1;
-    transform: none;
-  }
-  .js .footer.is-visible .footer__arrow {
-    animation: none;
-  }
-}
 .l-page-wrapper {
   position: relative;
   z-index: 2;
@@ -326,7 +312,7 @@ html.lenis body {
 .l-hero {
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   justify-content: center;
   padding: 90px 5vw 0;
   position: relative;
@@ -452,20 +438,6 @@ html.lenis body {
   opacity: 0;
   animation: fadeUp 0.7s 0.5s forwards;
 }
-.hero__skills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 5px;
-  margin-bottom: 36px;
-  opacity: 0;
-  animation: fadeUp 0.7s 0.65s forwards;
-}
-@media screen and (min-width: 768px) {
-  .hero__skills {
-    justify-content: flex-start;
-  }
-}
 .hero__actions {
   display: flex;
   flex-direction: column-reverse;
@@ -480,20 +452,6 @@ html.lenis body {
     flex-direction: row;
     gap: 20px;
   }
-}
-.hero__skill--chip {
-  padding: 6px 14px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  background: var(--chip-bg);
-  transition: border-color 0.3s, color 0.3s;
-}
-.hero__skill--chip:hover {
-  border-color: rgba(var(--orange-rgb), 0.4);
-  color: var(--text);
 }
 
 .projects {
@@ -724,7 +682,6 @@ html.lenis body {
   flex-direction: column;
   gap: 0.5rem;
   padding: 1rem;
-  transition: border-color 0.3s, transform 0.3s;
 }
 .kanban__card-title {
   color: var(--text);
