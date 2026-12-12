@@ -149,7 +149,6 @@ function renderProjects(list) {
         <img src="${project.image}" alt="${project.title}" decoding="async" loading="lazy" width="1200" height="900">
       </div>
       <div class="project-card__description">
-        ${techBadgesHTML ? `<div class="project-card__techs">${techBadgesHTML}</div>` : ""}
         <h3>${project.title}</h3>
         ${shortDescription ? `<p>${shortDescription}</p>` : ""}
         <span class="project-card__cta">Découvrir le projet →</span>

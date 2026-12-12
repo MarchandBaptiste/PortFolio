@@ -20,7 +20,7 @@
 }
 
 .footer {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--footer-text);
   letter-spacing: 0.08em;
 
@@ -39,7 +39,6 @@
 
   &__link {
     font-family: v.$font-secondary;
-    font-size: 0.68rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--footer-text);
