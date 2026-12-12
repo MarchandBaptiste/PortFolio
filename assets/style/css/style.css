@@ -20,14 +20,13 @@
   --text: #f5f0ea;
   --text-soft: rgba(245, 240, 234, 0.6);
   --muted: rgba(255, 255, 255, 0.45);
-  --footer-text: rgba(255, 255, 255, 0.45);
-  --footer-link: rgba(255, 255, 255, 0.3);
+  --footer-text: rgba(255, 255, 255, 0.65);
   --border: rgba(255, 255, 255, 0.07);
   --ring: rgba(255, 255, 255, 0.03);
   --sheet-shadow: rgba(255, 255, 255, 0.06);
   --shadow: rgba(0, 0, 0, 0.4);
   --shadow-strong: rgba(0, 0, 0, 0.55);
-  --shadow-footer: rgba(255, 255, 255, 0.2);
+  --shadow-footer: rgba(211, 211, 211, 0.15);
 }
 
 :root[data-theme=light] {
@@ -43,7 +42,6 @@
   --text-soft: rgba(8, 8, 8, 0.65);
   --muted: rgba(0, 0, 0, 0.55);
   --footer-text: rgba(0, 0, 0, 0.45);
-  --footer-link: rgba(0, 0, 0, 0.45);
   --border: rgba(0, 0, 0, 0.08);
   --ring: rgba(0, 0, 0, 0.04);
   --sheet-shadow: rgba(0, 0, 0, 0.1);
@@ -130,8 +128,8 @@ html.lenis body {
   padding: 0 1rem;
   height: 70px;
   background: var(--header-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   position: fixed;
   width: 100%;
   z-index: 100;
@@ -270,12 +268,12 @@ html.lenis body {
 }
 
 .footer {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--footer-text);
   letter-spacing: 0.08em;
 }
 .footer__arrow {
-  stroke: var(--orange);
+  color: var(--orange);
 }
 .footer.is-visible .footer__arrow {
   animation: footerArrowIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -286,30 +284,15 @@ html.lenis body {
 }
 .footer__link {
   font-family: "Syne", sans-serif;
-  font-size: 0.68rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--footer-link);
+  color: var(--footer-text);
   transition: color 0.3s;
 }
 .footer__link:hover {
   color: var(--orange);
 }
 
-.js .footer__arrow {
-  opacity: 0;
-  transform: translateX(-80px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js .footer__arrow {
-    opacity: 1;
-    transform: none;
-  }
-  .js .footer.is-visible .footer__arrow {
-    animation: none;
-  }
-}
 .l-page-wrapper {
   position: relative;
   z-index: 2;
@@ -329,7 +312,7 @@ html.lenis body {
 .l-hero {
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   justify-content: center;
   padding: 90px 5vw 0;
   position: relative;
@@ -415,7 +398,6 @@ html.lenis body {
   object-fit: cover;
   border-radius: 16px;
   display: block;
-  filter: grayscale(15%);
   transition: filter 0.4s;
 }
 .hero__img-pp:hover {
@@ -455,20 +437,6 @@ html.lenis body {
   opacity: 0;
   animation: fadeUp 0.7s 0.5s forwards;
 }
-.hero__skills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 5px;
-  margin-bottom: 36px;
-  opacity: 0;
-  animation: fadeUp 0.7s 0.65s forwards;
-}
-@media screen and (min-width: 768px) {
-  .hero__skills {
-    justify-content: flex-start;
-  }
-}
 .hero__actions {
   display: flex;
   flex-direction: column-reverse;
@@ -483,20 +451,6 @@ html.lenis body {
     flex-direction: row;
     gap: 20px;
   }
-}
-.hero__skill--chip {
-  padding: 6px 14px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  background: var(--chip-bg);
-  transition: border-color 0.3s, color 0.3s;
-}
-.hero__skill--chip:hover {
-  border-color: rgba(var(--orange-rgb), 0.4);
-  color: var(--text);
 }
 
 .projects {
@@ -596,7 +550,6 @@ html.lenis body {
 }
 
 .project-card {
-  position: relative;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -606,21 +559,9 @@ html.lenis body {
   cursor: pointer;
   transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
 }
-.project-card::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--orange);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.3s ease;
-}
 .project-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 40px var(--shadow), 0 0 0 1px rgba(var(--orange-rgb), 0.1);
+  box-shadow: 0 16px 40px var(--shadow);
 }
 .project-card:hover::after {
   transform: scaleX(1);
@@ -630,6 +571,10 @@ html.lenis body {
 }
 .project-card:hover .project-card__cta {
   transform: translateX(4px);
+  color: var(--orange, rgb(var(--orange-rgb)));
+}
+.project-card:hover .tech-badge {
+  border: 1px solid rgb(var(--orange-rgb), 0.25);
 }
 .project-card__img-wrapper {
   width: 100%;
@@ -675,20 +620,20 @@ html.lenis body {
   font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--text);
   display: flex;
   align-items: center;
   gap: 6px;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, color 0.3s ease;
 }
 
 .tech-badge {
-  font-size: 0.6rem;
+  font-size: 0.75rem;
   letter-spacing: 0.08em;
   padding: 3px 10px;
-  border: 1px solid rgba(var(--orange-rgb), 0.25);
+  border: 1px solid var(--border);
   border-radius: 999px;
-  color: var(--orange);
+  color: var(--text);
   background: var(--chip-bg);
 }
 
@@ -736,11 +681,6 @@ html.lenis body {
   flex-direction: column;
   gap: 0.5rem;
   padding: 1rem;
-  transition: border-color 0.3s, transform 0.3s;
-}
-.kanban__card:hover {
-  transform: translateY(2.5px);
-  box-shadow: inset 0 2px 10px var(--shadow);
 }
 .kanban__card-title {
   color: var(--text);
