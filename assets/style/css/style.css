@@ -398,7 +398,6 @@ html.lenis body {
   object-fit: cover;
   border-radius: 16px;
   display: block;
-  filter: grayscale(15%);
   transition: filter 0.4s;
 }
 .hero__img-pp:hover {

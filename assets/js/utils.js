@@ -14,7 +14,7 @@ export function renderTechBadges(techBadges) {
 // Pour le scrollSmouth
 const lenis = new Lenis({
   autoRaf: true,
-  lerp: 0.065,
+  lerp: 0.1,
   smoothWheel: true,
   wheelMultiplier: 0.9,
   touchMultiplier: 1.2,
