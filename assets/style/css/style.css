@@ -594,7 +594,6 @@ html.lenis body {
 }
 
 .project-card {
-  position: relative;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -604,21 +603,9 @@ html.lenis body {
   cursor: pointer;
   transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
 }
-.project-card::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--orange);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.3s ease;
-}
 .project-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 40px var(--shadow), 0 0 0 1px rgba(var(--orange-rgb), 0.1);
+  box-shadow: 0 16px 40px var(--shadow);
 }
 .project-card:hover::after {
   transform: scaleX(1);
@@ -628,6 +615,10 @@ html.lenis body {
 }
 .project-card:hover .project-card__cta {
   transform: translateX(4px);
+  color: var(--orange, rgb(var(--orange-rgb)));
+}
+.project-card:hover .tech-badge {
+  border: 1px solid rgb(var(--orange-rgb), 0.25);
 }
 .project-card__img-wrapper {
   width: 100%;
@@ -673,20 +664,20 @@ html.lenis body {
   font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--text);
   display: flex;
   align-items: center;
   gap: 6px;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, color 0.3s ease;
 }
 
 .tech-badge {
   font-size: 0.6rem;
   letter-spacing: 0.08em;
   padding: 3px 10px;
-  border: 1px solid rgba(var(--orange-rgb), 0.25);
+  border: 1px solid var(--border);
   border-radius: 999px;
-  color: var(--orange);
+  color: var(--text);
   background: var(--chip-bg);
 }
 
