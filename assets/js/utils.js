@@ -1,6 +1,6 @@
 /**
  * Permet de construire le badge techBadges
- * @param {*} techBadges 
+ * @param {*} techBadges
  * @returns Un span techBadges dynamique
  */
 export function renderTechBadges(techBadges) {
@@ -13,8 +13,9 @@ export function renderTechBadges(techBadges) {
 
 // Pour le scrollSmouth
 const lenis = new Lenis({
-    autoRaf: true,
-    lerp: 0.07,
-    smoothWheel: true,
-    wheelMultiplier: 0.9
+  autoRaf: true,
+  lerp: 0.065,
+  smoothWheel: true,
+  wheelMultiplier: 0.9,
+  touchMultiplier: 1.2,
 });
