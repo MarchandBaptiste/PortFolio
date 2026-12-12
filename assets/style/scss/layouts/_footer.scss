@@ -20,12 +20,12 @@
 }
 
 .footer {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--footer-text);
   letter-spacing: 0.08em;
 
   &__arrow {
-    stroke: var(--orange);
+    color: var(--orange);
   }
 
   &.is-visible &__arrow {
@@ -39,30 +39,13 @@
 
   &__link {
     font-family: v.$font-secondary;
-    font-size: 0.68rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--footer-link);
+    color: var(--footer-text);
     transition: color 0.3s;
 
     &:hover {
       color: var(--orange);
     }
-  }
-}
-
-.js .footer__arrow {
-  opacity: 0;
-  transform: translateX(-80px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js .footer__arrow {
-    opacity: 1;
-    transform: none;
-  }
-
-  .js .footer.is-visible .footer__arrow {
-    animation: none;
   }
 }

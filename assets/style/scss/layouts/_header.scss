@@ -8,8 +8,8 @@
   padding: 0 v.$spacing-md;
   height: 70px;
   background: var(--header-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   position: fixed;
   width: 100%;
   z-index: 100;

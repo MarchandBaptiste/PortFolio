@@ -4,7 +4,7 @@
 .l-hero {
   min-height: 100vh;
   display: flex;
-  flex-direction: column;
+  flex-direction: column-reverse;
   justify-content: center;
   padding: 90px 5vw 0;
   position: relative;
@@ -66,7 +66,6 @@
     object-fit: cover;
     border-radius: 16px;
     display: block;
-    filter: grayscale(15%);
     transition: filter 0.4s;
 
     &:hover {
@@ -111,20 +110,6 @@
     animation: fadeUp 0.7s 0.5s forwards;
   }
 
-  &__skills {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 5px;
-    margin-bottom: 36px;
-    opacity: 0;
-    animation: fadeUp 0.7s 0.65s forwards;
-
-    @include m.respond-to(md) {
-      justify-content: flex-start;
-    }
-  }
-
   &__actions {
     display: flex;
     flex-direction: column-reverse;
@@ -137,24 +122,6 @@
     @include m.respond-to(md) {
       flex-direction: row;
       gap: 20px;
-    }
-  }
-
-  &__skill--chip {
-    padding: 6px 14px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    background: var(--chip-bg);
-    transition:
-      border-color 0.3s,
-      color 0.3s;
-  
-    &:hover {
-      border-color: rgba(var(--orange-rgb), 0.4);
-      color: var(--text);
     }
   }
 }
