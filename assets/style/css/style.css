@@ -188,7 +188,7 @@ html.lenis body {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
-  transition: color 0.3s;
+  transition: color 0.3s ease;
   position: relative;
 }
 .header__link::after {
@@ -224,7 +224,7 @@ html.lenis body {
   fill: currentColor;
   color: var(--muted);
   cursor: pointer;
-  transition: color 0.3s, transform 0.2s;
+  transition: color 0.3s ease, transform 0.2s ease;
 }
 .header__svg:hover {
   color: var(--orange);
@@ -241,7 +241,7 @@ html.lenis body {
   color: inherit;
   font: inherit;
   cursor: pointer;
-  transition: background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+  transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
 .header__btn:hover {
   color: var(--orange);
@@ -299,7 +299,7 @@ html.lenis body {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--footer-text);
-  transition: color 0.3s;
+  transition: color 0.3s ease;
 }
 .footer__link:hover {
   color: var(--orange);
@@ -363,7 +363,7 @@ html.lenis body {
   --btn-fill: var(--neu-surface);
   background: var(--btn-fill);
   box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
-  transition: box-shadow 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition: box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .hero__btn-primary:hover {
   color: var(--orange);
@@ -402,7 +402,7 @@ html.lenis body {
   --btn-fill: var(--neu-surface);
   background: var(--btn-fill);
   box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
-  transition: box-shadow 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition: box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .hero__icon-btn:hover {
   color: var(--orange);
@@ -439,7 +439,7 @@ html.lenis body {
   object-fit: cover;
   border-radius: 16px;
   display: block;
-  transition: filter 0.4s;
+  transition: filter 0.4s ease;
 }
 .hero__img-pp:hover {
   filter: grayscale(0%);
@@ -519,7 +519,7 @@ html.lenis body {
   --btn-fill: var(--neu-surface);
   background: var(--btn-fill);
   box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
-  transition: box-shadow 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition: box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .projects__filter-btn:hover {
   color: var(--orange);
@@ -551,7 +551,7 @@ html.lenis body {
   --btn-fill: var(--neu-surface);
   background: var(--btn-fill);
   box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
-  transition: box-shadow 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition: box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .projects__show-all:hover {
   color: var(--orange);
@@ -610,7 +610,7 @@ html.lenis body {
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 .project-card:hover {
   transform: translateY(-4px);
@@ -688,6 +688,7 @@ html.lenis body {
   border-radius: 999px;
   color: var(--text);
   background: var(--chip-bg);
+  transition: border-color 0.3s ease;
 }
 
 .kanban {
@@ -819,7 +820,7 @@ html.lenis body {
   --btn-fill: var(--neu-surface);
   background: var(--btn-fill);
   box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
-  transition: box-shadow 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition: box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .modal__btn-primary:hover {
   color: var(--orange);
@@ -855,7 +856,7 @@ html.lenis body {
   --btn-fill: var(--neu-surface);
   background: var(--btn-fill);
   box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
-  transition: box-shadow 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition: box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .modal__btn-secondary:hover {
   color: var(--orange);
@@ -997,7 +998,7 @@ html.lenis body {
   font-size: 15px;
   line-height: 1;
   z-index: 2;
-  transition: color 0.25s ease, box-shadow 0.25s ease;
+  transition: color 0.2s ease, box-shadow 0.2s ease;
 }
 .modal__close-modal:hover {
   color: var(--orange);

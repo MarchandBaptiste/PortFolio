@@ -29,7 +29,7 @@
   }
 
   &.is-visible &__arrow {
-    animation: footerArrowIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: footerArrowIn 0.9s v.$ease-out forwards;
   }
 
   &__links {
@@ -42,7 +42,7 @@
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--footer-text);
-    transition: color 0.3s;
+    transition: color v.$transition-normal;
 
     &:hover {
       color: var(--orange);
