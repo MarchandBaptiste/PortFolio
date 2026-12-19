@@ -9,7 +9,6 @@
   padding: 90px 5vw 0;
   position: relative;
   overflow: hidden;
-
   @include m.respond-to(md) {
     padding: 100px 6vw 0;
   }
@@ -24,7 +23,6 @@
     max-width: 1200px;
     margin: 0 auto;
     width: 100%;
-
     @include m.respond-to(md) {
       flex-direction: row;
       gap: clamp(v.$spacing-xl, 8vw, 8rem);
@@ -41,6 +39,12 @@
 
   &__btn-primary {
     @include m.btn-primary;
+    &:hover {
+      box-shadow:
+        inset 4px 4px 8px var(--neu-dark),
+        inset -4px -4px 8px var(--neu-light);
+      transform: translateY(1px);
+    }
   }
 
   &__social-icons {
@@ -57,7 +61,7 @@
     height: v.$spacing-lg;
     object-fit: contain;
     opacity: 0.9;
-    fill: var(--bg);
+    fill: currentColor;
   }
 
   &__img-pp {
@@ -86,7 +90,6 @@
     margin-bottom: 16px;
     opacity: 0;
     animation: fadeUp 0.7s 0.2s forwards;
-
     @include m.respond-to(md) {
       font-size: clamp(2.4rem, 6vw, 4.2rem);
     }
@@ -118,7 +121,6 @@
     flex-wrap: wrap;
     opacity: 0;
     animation: fadeUp 0.7s 0.8s forwards;
-
     @include m.respond-to(md) {
       flex-direction: row;
       gap: 20px;
