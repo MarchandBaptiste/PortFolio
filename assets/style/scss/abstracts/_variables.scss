@@ -10,9 +10,9 @@
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #080808;
+  --bg: #121212;
   --card: #111111;
-  --header-bg: rgba(8, 8, 8, 0.7);
+  --header-bg: rgba(18, 18, 18, 0.7);
   --chip-bg: rgba(255, 255, 255, 0.02);
   --img-bg: #1a1a1a;
   --modal-bg: #141414;
@@ -36,7 +36,7 @@
   color-scheme: light;
   --bg: #eceef0;
   --card: #f6f7f8;
-  --header-bg: rgba(236, 238, 240, 0.72);
+  --header-bg: rgba(236, 238, 240, 0.7);
   --chip-bg: rgba(0, 0, 0, 0.04);
   --img-bg: #dfe2e5;
   --modal-bg: #f6f7f8;
