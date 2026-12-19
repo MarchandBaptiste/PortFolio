@@ -7,11 +7,10 @@
   background-color: var(--overlay);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  z-index: 9999;
+  z-index: 200;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-
   @include m.respond-to(md) {
     align-items: center;
   }
@@ -19,10 +18,23 @@
   &__btn-primary {
     @include m.btn-primary;
     --btn-fill: var(--modal-bg);
+    &:hover {
+      box-shadow:
+        inset 4px 4px 8px var(--neu-dark),
+        inset -4px -4px 8px var(--neu-light);
+      transform: translateY(1px);
+    }
   }
 
   &__btn-secondary {
     @include m.btn-secondary;
+    --btn-fill: var(--modal-bg);
+    &:hover {
+      box-shadow:
+        inset 4px 4px 8px var(--neu-dark),
+        inset -4px -4px 8px var(--neu-light);
+      transform: translateY(1px);
+    }
   }
 
   &__content {
@@ -36,7 +48,6 @@
     overflow-y: auto;
     position: relative;
     animation: sheetIn 0.3s ease;
-
     @include m.respond-to(md) {
       display: grid;
       grid-template-columns: 42% 1fr;
@@ -67,7 +78,6 @@
       display: block;
       border-radius: 20px;
       background: var(--img-bg);
-
       @include m.respond-to(md) {
         height: auto;
         aspect-ratio: 4 / 5;
@@ -84,14 +94,14 @@
     padding: 1.6rem 0 0;
 
     @include m.respond-to(md) {
-      padding: 2 v.$spacing-lg 2.4rem;
+      padding: 2rem v.$spacing-lg 2.4rem v.$spacing-md;
       overflow-y: auto;
     }
   }
 
   &__title {
     font-family: v.$font-secondary;
-    font-size: 1 v.$spacing-xl;
+    font-size: v.$spacing-lg;
     margin-bottom: 14px;
   }
 
@@ -122,7 +132,6 @@
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-
     a {
       flex: 1;
       min-width: 140px;
@@ -139,18 +148,27 @@
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: var(--close-bg);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    background: var(--modal-bg);
+    box-shadow:
+      3px 3px 7px var(--neu-dark),
+      -3px -3px 7px var(--neu-light);
     cursor: pointer;
     color: var(--text);
     font-size: 15px;
     line-height: 1;
     z-index: 2;
-    transition: background 0.2s;
+    transition:
+      color 0.25s ease,
+      box-shadow 0.25s ease;
 
     &:hover {
-      background: rgba(var(--orange-rgb), 0.35);
+      color: var(--orange);
+    }
+
+    &:active {
+      box-shadow:
+        inset 2px 2px 5px var(--neu-dark),
+        inset -2px -2px 5px var(--neu-light);
     }
   }
 }
