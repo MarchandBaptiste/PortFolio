@@ -1,60 +1,70 @@
 @use "../abstracts/index" as v;
 
+@mixin neumorphic {
+  --btn-fill: var(--neu-surface);
+  background: var(--btn-fill);
+  box-shadow:
+    6px 6px 14px var(--neu-dark),
+    -6px -6px 14px var(--neu-light);
+  transition:
+    box-shadow 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+  &:hover {
+    color: var(--orange);
+    box-shadow:
+      4px 4px 10px var(--neu-dark),
+      -4px -4px 10px var(--neu-light);
+  }
+  &:active {
+    box-shadow:
+      inset 4px 4px 8px var(--neu-dark),
+      inset -4px -4px 8px var(--neu-light);
+    transform: translateY(1px);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
+  }
+}
+
 @mixin btn-primary {
-  --btn-fill: var(--bg);
+  @include neumorphic;
   display: inline-flex;
   justify-content: center;
   align-items: center;
   padding: v.$spacing-md v.$spacing-lg;
   border-radius: 50px;
-  border: 2px solid transparent;
-  background:
-    linear-gradient(var(--btn-fill), var(--btn-fill)) padding-box,
-    var(--gradient) border-box;
+  border: none;
   color: var(--text);
   white-space: nowrap;
   font-family: v.$font-secondary;
   font-size: 0.85rem;
-  transition: all 0.3s ease;
-
-  &:hover {
-    background:
-      var(--gradient) padding-box,
-      var(--gradient) border-box;
-    color: white;
-    box-shadow: 0 0 16px rgba(var(--orange-rgb), 0.4);
-  }
+  cursor: pointer;
 }
 
 @mixin btn-secondary {
+  @include neumorphic;
   display: inline-flex;
   justify-content: center;
   align-items: center;
   padding: 0.9rem 1.6rem;
   border-radius: 50px;
-  border: 1px solid var(--border);
+  border: none;
   color: var(--text);
   font-family: v.$font-secondary;
   font-size: 0.8rem;
-  transition: border-color 0.3s;
-
-  &:hover {
-    border-color: rgba(var(--orange-rgb), 0.5);
-  }
+  cursor: pointer;
 }
 
 @mixin icon-btn {
+  @include neumorphic;
   display: flex;
   justify-content: center;
   align-items: center;
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: var(--gradient);
-  transition: all 0.3s ease;
-
-  &:hover {
-    box-shadow: 0 0 14px rgba(var(--orange-rgb), 0.5);
-    transform: translateY(-2px);
-  }
+  color: var(--text);
+  cursor: pointer;
 }

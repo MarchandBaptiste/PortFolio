@@ -96,10 +96,13 @@
     justify-content: space-between;
     align-items: center;
     gap: v.$spacing-md;
-    background-color: var(--chip-bg);
-    border: 1px solid var(--border);
+    background-color: var(--neu-surface);
+    border: none;
     border-radius: 30px;
     padding: 5px;
+    box-shadow:
+      inset 3px 3px 6px var(--neu-dark),
+      inset -3px -3px 6px var(--neu-light);
   }
 
   &__svg {
@@ -129,15 +132,26 @@
     color: inherit;
     font: inherit;
     cursor: pointer;
+    transition:
+      background 0.25s ease,
+      box-shadow 0.25s ease,
+      color 0.25s ease;
+
+    &:hover {
+      color: var(--orange);
+    }
 
     &:focus-visible {
-      outline: 2px solid currentColor;
+      outline: 2px solid var(--orange);
       outline-offset: 3px;
-      border-radius: 6px;
+      border-radius: 50%;
     }
 
     &.is-active {
-      background: var(--bg);
+      background: var(--neu-surface);
+      box-shadow:
+        3px 3px 6px var(--neu-dark),
+        -3px -3px 6px var(--neu-light);
 
       .header__svg {
         color: var(--orange);
