@@ -2,7 +2,7 @@ import { renderTechBadges } from "./utils.js";
 
 const PROJECTS_URL = "./assets/json/projects.json";
 const desktopQuery = window.matchMedia("(min-width: 768px)");
-const show_IDS = [2, 10, 11];
+const show_IDS = [2, 8, 9];
 let activeFilter = "all";
 let showAllProjects = false;
 let projectsData = [];
