@@ -379,22 +379,24 @@ html.lenis body {
   opacity: 0;
   transition: opacity 0.3s ease;
 }
-.hero__photo-wrapper:hover, .hero__photo-wrapper:focus-within {
-  box-shadow: 0 0 0 transparent, 0 0 0 transparent;
-  transform: scale(0.99);
-}
-.hero__photo-wrapper:hover::after, .hero__photo-wrapper:focus-within::after {
-  opacity: 1;
-}
-.hero__photo-wrapper:hover .hero__img-pp, .hero__photo-wrapper:focus-within .hero__img-pp {
-  transform: translateZ(-75px) scale(0.99);
-  opacity: 0.02;
-  filter: blur(2px) brightness(0.6);
-}
-.hero__photo-wrapper:hover .hero__easteregg, .hero__photo-wrapper:focus-within .hero__easteregg {
-  opacity: 1;
-  transform: scale(1);
-  pointer-events: auto;
+@media screen and (min-width: 1024px) {
+  .hero__photo-wrapper:hover, .hero__photo-wrapper:focus-within {
+    box-shadow: 0 0 0 transparent, 0 0 0 transparent;
+    transform: scale(0.99);
+  }
+  .hero__photo-wrapper:hover::after, .hero__photo-wrapper:focus-within::after {
+    opacity: 1;
+  }
+  .hero__photo-wrapper:hover .hero__img-pp, .hero__photo-wrapper:focus-within .hero__img-pp {
+    transform: translateZ(-75px) scale(0.99);
+    opacity: 0.02;
+    filter: blur(2px) brightness(0.6);
+  }
+  .hero__photo-wrapper:hover .hero__easteregg, .hero__photo-wrapper:focus-within .hero__easteregg {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
 }
 .hero__easteregg {
   position: relative;
@@ -402,10 +404,11 @@ html.lenis body {
   height: 100%;
   margin: 0;
   padding: 1rem;
-  display: inline-flex;
+  display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
+  gap: 0.5rem;
   color: var(--text-soft);
   opacity: 0;
   visibility: hidden;
