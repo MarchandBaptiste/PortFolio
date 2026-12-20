@@ -65,8 +65,43 @@ export function Terminal(
     clearTimeout(timer);
     timer = setTimeout(reset, 2000);
     if (buffer.join("") === target.join("")) {
+      event.preventDefault();
       reset();
-      onMatch();
+      onMatch(event);
     }
   });
 }
+
+function initTerminalModal() {
+  const modal = document.getElementById("terminal-modal");
+  if (!modal) return;
+  const closeBtn = modal.querySelector("#close-terminal");
+
+  const openModal = () => {
+    modal.style.display = "flex";
+    modal.removeAttribute("hidden");
+    modal.setAttribute("aria-hidden", "false");
+    modal.querySelector(".terminal__input").focus();
+  };
+
+  const closeModal = () => {
+    modal.style.display = "none";
+    modal.setAttribute("aria-hidden", "true");
+  };
+
+  const isTerminalOpen = () =>
+    modal.getAttribute("aria-hidden") !== "true" &&
+    getComputedStyle(modal).display !== "none";
+  closeBtn?.addEventListener("click", closeModal);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) closeModal();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isTerminalOpen()) {
+      closeModal();
+    }
+  });
+  Terminal(openModal, { isTerminalOpen });
+}
+initTerminalModal();

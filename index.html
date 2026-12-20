@@ -401,6 +401,48 @@
         </div>
       </main>
     </div>
+    <div
+      id="terminal-modal"
+      class="terminal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="terminal-title"
+      style="display: none"
+    >
+      <div class="terminal__window">
+        <div class="terminal__header">
+          <h2 id="terminal-title" class="terminal__title">C:\Users\GolfMan</h2>
+          <button
+            id="close-terminal"
+            class="terminal__close-modal"
+            type="button"
+            aria-label="Fermer"
+          >
+            ✖
+          </button>
+        </div>
+
+        <div class="terminal__body">
+          <div
+            id="terminal-ligne"
+            class="terminal__ligne"
+            aria-live="polite"
+          ></div>
+
+          <label class="terminal__prompt" for="terminal-input">
+            <span class="terminal__chevron" aria-hidden="true">>_ </span>
+            <input
+              id="terminal-input"
+              class="terminal__input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder='Type "help" to see available commands'
+            />
+          </label>
+        </div>
+      </div>
+    </div>
     <footer class="footer l-footer">
       <span class="footer__legal">© 2026 Marchand Baptiste</span>
       <svg

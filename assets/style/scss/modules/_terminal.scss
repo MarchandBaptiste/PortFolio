@@ -1,0 +1,115 @@
+@use "../mixins/index" as m;
+@use "../abstracts/index" as v;
+
+.terminal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.408);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 202;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: v.$spacing-md;
+
+  &__window {
+    width: 85%;
+    max-height: 90vh;
+    @include m.respond-to(lg) {
+        width: 60%;
+    }
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #000000;
+    border-radius: v.$spacing-md;
+    box-shadow: 0px 0px 30px 2px var(--sheet-shadow);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem v.$spacing-md;
+    background: #000000;
+    border-bottom: 1px solid var(--border);
+    user-select: none;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: small;
+    font-weight: 500;
+    color: #fff;
+  }
+
+  &__close-modal {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #ffffff1b;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+    cursor: pointer;
+    transition:
+      background-color v.$transition-fast,
+      color v.$transition-fast,
+      border-color v.$transition-fast;
+    &:hover {
+      background: rgba(255, 94, 86, 0.236);
+      border-color: red;
+      color: red;
+    }
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  &__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: v.$spacing-md;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    font-size: v.$spacing-md;
+  }
+
+  &__ligne {
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: rgba(243, 226, 216, 0.32);
+  }
+
+  &__prompt {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-top: v.$spacing-xs;
+  }
+
+  &__chevron {
+    color: var(--orange);
+    font-weight: 700;
+    user-select: none;
+  }
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: #fff;
+    font: inherit;
+    caret-color: var(--orange);
+    &::placeholder {
+      color: rgba(243, 226, 216, 0.32);
+    }
+  }
+}
