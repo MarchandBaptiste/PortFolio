@@ -380,19 +380,15 @@ html.lenis body {
   transition: opacity 0.3s ease;
 }
 @media screen and (min-width: 1024px) {
-  .hero__photo-wrapper:hover, .hero__photo-wrapper:focus-within {
-    box-shadow: 0 0 0 transparent, 0 0 0 transparent;
-    transform: scale(0.99);
-  }
-  .hero__photo-wrapper:hover::after, .hero__photo-wrapper:focus-within::after {
+  .hero__photo-wrapper:hover::after {
     opacity: 1;
   }
-  .hero__photo-wrapper:hover .hero__img-pp, .hero__photo-wrapper:focus-within .hero__img-pp {
+  .hero__photo-wrapper:hover .hero__img-pp {
     transform: translateZ(-75px) scale(0.99);
     opacity: 0.02;
     filter: blur(2px) brightness(0.6);
   }
-  .hero__photo-wrapper:hover .hero__easteregg, .hero__photo-wrapper:focus-within .hero__easteregg {
+  .hero__photo-wrapper:hover .hero__easteregg {
     opacity: 1;
     transform: scale(1);
     pointer-events: auto;
@@ -416,7 +412,7 @@ html.lenis body {
   pointer-events: none;
   transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
 }
-.hero__photo-wrapper:hover .hero__easteregg, .hero__photo-wrapper:focus-within .hero__easteregg {
+.hero__photo-wrapper:hover .hero__easteregg {
   visibility: visible;
   transition: opacity 0.3s ease, visibility 0s linear 0s, transform 0.3s ease;
 }
@@ -1128,7 +1124,7 @@ html.lenis body {
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 .terminal__close-modal:hover {
-  background: rgba(255, 94, 86, 0.236);
+  background: rgba(255, 94, 86, 0.14);
   border-color: red;
   color: red;
 }

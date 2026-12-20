@@ -1,10 +1,10 @@
 /**
- * Détecte la séquence "cmd" hors champs & modales
+ * Détecte la séquence "cmd" et gère la modale terminal
  */
-export function Terminal(
-  onMatch = () => console.log("Cheat code activé"),
-  { isTerminalOpen = () => false } = {},
-) {
+export function Terminal() {
+  const modal = document.getElementById("terminal-modal");
+  if (!modal) return;
+  const closeBtn = modal.querySelector("#close-terminal");
   const target = ["c", "m", "d"];
   let buffer = [];
   let timer = null;
@@ -27,19 +27,23 @@ export function Terminal(
   };
 
   const isModalOpen = (selector) => {
-    const modal = document.querySelector(selector);
-    if (!modal) return false;
+    const targetModal = document.querySelector(selector);
+    if (!targetModal) return false;
     if (
-      modal.hasAttribute("hidden") ||
-      modal.getAttribute("aria-hidden") === "true"
+      targetModal.hasAttribute("hidden") ||
+      targetModal.getAttribute("aria-hidden") === "true"
     ) {
       return false;
     }
-    if (modal instanceof HTMLDialogElement) {
-      return modal.open;
+    if (targetModal instanceof HTMLDialogElement) {
+      return targetModal.open;
     }
-    return getComputedStyle(modal).display !== "none";
+    return getComputedStyle(targetModal).display !== "none";
   };
+
+  const isTerminalOpen = () =>
+    modal.getAttribute("aria-hidden") !== "true" &&
+    getComputedStyle(modal).display !== "none";
 
   const isBlocked = () => {
     const active = document.activeElement;
@@ -48,6 +52,30 @@ export function Terminal(
     if (isTerminalOpen()) return true;
     return false;
   };
+
+  const openModal = () => {
+    modal.style.display = "flex";
+    modal.setAttribute("aria-hidden", "false");
+    const input = modal.querySelector(".terminal__input");
+    if (input) {
+      input.value = "";
+      requestAnimationFrame(() => input.focus());
+    }
+  };
+
+  const closeModal = () => {
+    modal.style.display = "none";
+    modal.setAttribute("aria-hidden", "true");
+  };
+  closeBtn?.addEventListener("click", closeModal);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && isTerminalOpen()) {
+      closeModal();
+    }
+  });
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) reset();
@@ -67,41 +95,7 @@ export function Terminal(
     if (buffer.join("") === target.join("")) {
       event.preventDefault();
       reset();
-      onMatch(event);
+      openModal();
     }
   });
 }
-
-function initTerminalModal() {
-  const modal = document.getElementById("terminal-modal");
-  if (!modal) return;
-  const closeBtn = modal.querySelector("#close-terminal");
-
-  const openModal = () => {
-    modal.style.display = "flex";
-    modal.removeAttribute("hidden");
-    modal.setAttribute("aria-hidden", "false");
-    modal.querySelector(".terminal__input").focus();
-  };
-
-  const closeModal = () => {
-    modal.style.display = "none";
-    modal.setAttribute("aria-hidden", "true");
-  };
-
-  const isTerminalOpen = () =>
-    modal.getAttribute("aria-hidden") !== "true" &&
-    getComputedStyle(modal).display !== "none";
-  closeBtn?.addEventListener("click", closeModal);
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) closeModal();
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && isTerminalOpen()) {
-      closeModal();
-    }
-  });
-  Terminal(openModal, { isTerminalOpen });
-}
-initTerminalModal();

@@ -59,12 +59,7 @@
       transition: opacity v.$transition-normal;
     }
     @include m.respond-to(lg) {
-      &:hover,
-      &:focus-within {
-        box-shadow:
-          0 0 0 transparent,
-          0 0 0 transparent;
-        transform: scale(0.99);
+      &:hover {
         &::after {
           opacity: 1;
         }
@@ -104,8 +99,7 @@
       transform v.$transition-normal;
   }
 
-  &__photo-wrapper:hover &__easteregg,
-  &__photo-wrapper:focus-within &__easteregg {
+  &__photo-wrapper:hover &__easteregg {
     visibility: visible;
     transition:
       opacity v.$transition-normal,

@@ -7,4 +7,5 @@ document.addEventListener("DOMContentLoaded", () => {
   Projects();
   Terminal();
 });
-console.log('Une amélioration à me suggérer ? Contactez-moi : baptistemarchand2007@gmail.com')
+console.log('Une amélioration à me suggérer ?');
+console.log('Contactez-moi : baptistemarchand2007@gmail.com');
