@@ -20,6 +20,10 @@ export function renderTechBadges(techBadges) {
     .join("");
 }
 
+/**
+ * Bloque le défilement de la page (pour les modals ouvertes)
+ * @return {void}
+ */
 export function lockScroll() {
   scrollLocks += 1;
   if (scrollLocks === 1) {
@@ -28,6 +32,10 @@ export function lockScroll() {
   }
 }
 
+/**
+ * Réactive le défilement de la page
+ * @returns {void}
+ */
 export function unlockScroll() {
   scrollLocks = Math.max(0, scrollLocks - 1);
   if (scrollLocks === 0) {
@@ -36,6 +44,12 @@ export function unlockScroll() {
   }
 }
 
+/**
+ * Active ou désactive l'attribut `inert` sur le reste de la page pour empêcher
+ * le clic ou le focus clavier hors de la modale ouverte
+ * @param {boolean} isInert - `true` pour figer `false` pour le libérer
+ * @returns {void}
+ */
 export function setPageInert(isInert) {
   INERT_TARGETS.forEach((selector) => {
     document.querySelectorAll(selector).forEach((el) => {

@@ -1,18 +1,16 @@
 {
-  "welcome": ["Tape `help` pour lister les commandes."],
   "commands": {
-    "help": { "output": ["mon-arc", "valorant", "cs-go", "montre", "film", "inspiration"] },
     "mon-arc": {
       "output": [
-        "poignée : Hoyt XCEED 2-Series 25\" orange (Mr Perfect)",
-        "branches : Uukha SX50 70\" 34#",
-        "viseur : Arc Système SX200 (œilleton Avalon Tec One)",
-        "repose-flèche : Shibuya",
-        "berger button : Arc Système Compétition",
-        "clicker : Beiter noir",
-        "stabilisation : WNS SAT (avec extension 1\" Ramrods et V-bar Avalon Tec X Maxx)",
-        "flèches : Skylon Paragon 650 (pointes bomber, encoches Avalon, plumes Jet6 S orange)",
-        "palette : Fairweather"
+        "Poignée : Hoyt XCEED 2-Series 25\" orange (Mr Perfect)",
+        "Branches : Uukha SX50 70\" 34#",
+        "Viseur : Arc Système SX200 (œilleton Avalon Tec One)",
+        "Repose-flèche : Shibuya",
+        "Berger button : Arc Système Compétition",
+        "Clicker : Beiter noir",
+        "Stabilisation : WNS SAT (avec extension 1\" Ramrods et V-bar Avalon Tec X Maxx)",
+        "Flèches : Skylon Paragon 650 (pointes bomber, encoches Avalon, plumes Jet6 S orange)",
+        "Palette : Fairweather"
       ]
     },
     "valorant": {
@@ -22,12 +20,17 @@
     },
     "cs-go": { "output": ["https://faceittracker.net/players/GolfMan"] },
     "montre": { "output": ["Seiko 5 Sports SRPL77K1"] },
-    "film": { "output": ["Mon top 3 : Aftersun, Prisoners, Joker", "Mention spéciale à The Game"] },
+    "film": {
+      "output": [
+        "Mon top 3 : Aftersun, Prisoners, Joker",
+        "Mention spéciale à The Game"
+      ]
+    },
     "inspiration": {
       "output": [
         "Mes inspirations :",
-        "- le Neumorphism pour les boutons et le minimalisme général",
-        "- la couleur de mon arc au soleil"
+        "Le Neumorphism pour les boutons et le minimalisme général",
+        "La couleur : celle de mon arc au soleil"
       ]
     }
   },
