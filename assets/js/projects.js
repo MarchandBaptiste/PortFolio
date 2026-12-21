@@ -1,8 +1,8 @@
-import { renderTechBadges } from "./utils.js";
+import { lockScroll, renderTechBadges, unlockScroll, setPageInert } from "./utils.js";
 
 const PROJECTS_URL = "./assets/json/projects.json";
 const desktopQuery = window.matchMedia("(min-width: 768px)");
-const show_IDS = [2, 10, 11];
+const show_IDS = [2, 8, 9];
 let activeFilter = "all";
 let showAllProjects = false;
 let projectsData = [];
@@ -16,31 +16,25 @@ let lastFocused = null;
 
 function openModal(project) {
   const isTeam = (project.role || "").toLowerCase() === "equipe";
-
   document.getElementById("modal-tag").textContent = isTeam
     ? "Projet d'équipe"
     : "Projet solo";
   document.getElementById("modal-title").textContent = project.title;
-
   const img = document.getElementById("modal-img");
   img.src = project.image;
   img.alt = project.title;
-
   document.getElementById("modal-desc").textContent = project.description || "";
   document.getElementById("modal-techs").innerHTML = renderTechBadges(
     project.techBadges,
   );
-
   const codeBtn = document.getElementById("modal-code");
   const demoBtn = document.getElementById("modal-demo");
-
   if (project.codeLink) {
     codeBtn.href = project.codeLink;
     codeBtn.style.display = "inline-flex";
   } else {
     codeBtn.style.display = "none";
   }
-
   if (project.demoLink) {
     demoBtn.href = project.demoLink;
     demoBtn.textContent =
@@ -49,19 +43,18 @@ function openModal(project) {
   } else {
     demoBtn.style.display = "none";
   }
-
   lastFocused = document.activeElement;
+  setPageInert(true);
   modal.style.display = "flex";
-  document.body.style.overflow = "hidden";
+  lockScroll();
   closeBtn?.focus();
 }
 
 function closeModal() {
   if (!modal || modal.style.display === "none") return;
-
   modal.style.display = "none";
-  document.body.style.overflow = "";
-
+  unlockScroll();
+  setPageInert(false)
   if (lastFocused) {
     lastFocused.focus();
     lastFocused = null;
@@ -70,11 +63,9 @@ function closeModal() {
 
 function SheetDrag() {
   if (!sheet) return;
-
   let startY = 0;
   let currentY = 0;
   let dragging = false;
-
   sheet.addEventListener("touchstart", (event) => {
     if (desktopQuery.matches || sheet.scrollTop > 0) return;
     startY = event.touches[0].clientY;
@@ -109,7 +100,6 @@ function SheetDrag() {
         sheet.style.transition = "";
       }, 250);
     }
-
     startY = 0;
     currentY = 0;
   });
@@ -119,7 +109,6 @@ function getVisibleProjects() {
   if (activeFilter !== "all") {
     return projectsData.filter((project) => project.type === activeFilter);
   }
-
   return showAllProjects
     ? projectsData
     : projectsData.filter((project) => show_IDS.includes(project.id));
@@ -127,12 +116,10 @@ function getVisibleProjects() {
 
 function renderProjects(list) {
   container.innerHTML = "";
-
   if (!list || list.length === 0) {
     container.innerHTML = `<p class="projects__empty-message">Aucun projet à afficher.</p>`;
     return;
   }
-
   list.forEach((project) => {
     const card = document.createElement("div");
     card.classList.add("project-card");
@@ -143,7 +130,6 @@ function renderProjects(list) {
     const shortDescription = project.description
       ? `${project.description.slice(0, 100)}${project.description.length > 100 ? "..." : ""}`
       : "";
-
     card.innerHTML = `
       <div class="project-card__img-wrapper">
         <img src="${project.image}" alt="${project.title}" decoding="async" loading="lazy" width="1200" height="900">
@@ -154,7 +140,6 @@ function renderProjects(list) {
         <span class="project-card__cta">Découvrir le projet →</span>
       </div>
     `;
-
     card.addEventListener("click", () => openModal(project));
     card.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
@@ -162,7 +147,6 @@ function renderProjects(list) {
         openModal(project);
       }
     });
-
     container.appendChild(card);
   });
 }
@@ -175,7 +159,6 @@ function setActiveFilter(type) {
 
 function updateShowAllButton() {
   if (!showAllBtn) return;
-
   showAllBtn.hidden = activeFilter !== "all";
   showAllBtn.textContent = showAllProjects ? "Voir moins" : "Tout afficher";
   showAllBtn.setAttribute("aria-expanded", String(showAllProjects));
@@ -199,11 +182,9 @@ function toggleShowAll() {
 async function loadProjects() {
   try {
     const response = await fetch(PROJECTS_URL);
-
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
-
     projectsData = await response.json();
     renderProjects(getVisibleProjects());
     updateShowAllButton();
@@ -217,13 +198,11 @@ async function loadProjects() {
 export function Projects() {
   container = document.getElementById("projects-container");
   if (!container) return;
-
   modal = document.getElementById("project-modal");
   closeBtn = document.getElementById("close-modal");
   sheet = document.querySelector(".modal__content");
   filterButtons = document.querySelectorAll(".projects__filter-btn");
   showAllBtn = document.getElementById("projects-show-all");
-
   closeBtn?.addEventListener("click", closeModal);
   modal?.addEventListener("click", (event) => {
     if (event.target === modal) closeModal();
@@ -231,16 +210,12 @@ export function Projects() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeModal();
   });
-
   SheetDrag();
-
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       applyFilter(btn.dataset.type);
     });
   });
-
   showAllBtn?.addEventListener("click", toggleShowAll);
-
   loadProjects();
 }

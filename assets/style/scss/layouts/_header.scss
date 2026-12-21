@@ -68,7 +68,7 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--muted);
-    transition: color 0.3s;
+    transition: color v.$transition-normal;
     position: relative;
 
     &::after {
@@ -79,7 +79,7 @@
       right: 100%;
       height: 1px;
       background: var(--orange);
-      transition: right 0.3s ease;
+      transition: right v.$transition-normal;
     }
 
     &:hover {
@@ -112,8 +112,8 @@
     color: var(--muted);
     cursor: pointer;
     transition:
-      color 0.3s,
-      transform 0.2s;
+      color v.$transition-normal,
+      transform v.$transition-fast;
 
     &:hover {
       color: var(--orange);
@@ -133,9 +133,9 @@
     font: inherit;
     cursor: pointer;
     transition:
-      background 0.25s ease,
-      box-shadow 0.25s ease,
-      color 0.25s ease;
+      background v.$transition-fast,
+      box-shadow v.$transition-fast,
+      color v.$transition-fast;
 
     &:hover {
       color: var(--orange);

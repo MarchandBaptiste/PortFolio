@@ -47,7 +47,7 @@
     box-shadow: 4px -5px 10px 0 var(--sheet-shadow);
     overflow-y: auto;
     position: relative;
-    animation: sheetIn 0.3s ease;
+    animation: sheetIn v.$transition-normal;
     @include m.respond-to(md) {
       display: grid;
       grid-template-columns: 42% 1fr;
@@ -60,7 +60,7 @@
       box-shadow:
         0 24px 60px var(--shadow-strong),
         0 0 0 1px var(--ring);
-      animation: modalIn 0.3s ease;
+      animation: modalIn v.$transition-normal;
       gap: v.$spacing-lg;
     }
   }
@@ -158,8 +158,8 @@
     line-height: 1;
     z-index: 2;
     transition:
-      color 0.25s ease,
-      box-shadow 0.25s ease;
+      color v.$transition-fast,
+      box-shadow v.$transition-fast;
 
     &:hover {
       color: var(--orange);
