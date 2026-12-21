@@ -101,7 +101,7 @@
     "id": 8,
     "title": "PiggyBank",
     "image": "./assets/img/PiggyBank.webp",
-    "description": "PiggyBank, une application mobile dédiée à la gestion du budget familial. Réalisation nécessitant l'application de compétences UX/UI et l'utilisation de custom personnalisées.",
+    "description": "PiggyBank, une application mobile dédiée à la gestion du budget familial. Réalisation nécessitant l'application de compétences UX/UI et l'utilisation de custom properties.",
     "type": "design",
     "techBadges": ["UX", "UI", "Figma"],
     "role": "solo",

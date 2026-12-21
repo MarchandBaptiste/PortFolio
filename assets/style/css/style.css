@@ -1139,6 +1139,7 @@ html.lenis body {
   flex-direction: column;
   gap: 0.75rem;
   font-size: 1rem;
+  overscroll-behavior: contain;
 }
 .terminal__ligne {
   white-space: pre-wrap;
@@ -1168,6 +1169,10 @@ html.lenis body {
 }
 .terminal__input::placeholder {
   color: rgba(243, 226, 216, 0.32);
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 /*# sourceMappingURL=style.css.map */

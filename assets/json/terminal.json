@@ -1,0 +1,35 @@
+{
+  "welcome": ["Tape `help` pour lister les commandes."],
+  "commands": {
+    "help": { "output": ["mon-arc", "valorant", "cs-go", "montre", "film", "inspiration"] },
+    "mon-arc": {
+      "output": [
+        "poignée : Hoyt XCEED 2-Series 25\" orange (Mr Perfect)",
+        "branches : Uukha SX50 70\" 34#",
+        "viseur : Arc Système SX200 (œilleton Avalon Tec One)",
+        "repose-flèche : Shibuya",
+        "berger button : Arc Système Compétition",
+        "clicker : Beiter noir",
+        "stabilisation : WNS SAT (avec extension 1\" Ramrods et V-bar Avalon Tec X Maxx)",
+        "flèches : Skylon Paragon 650 (pointes bomber, encoches Avalon, plumes Jet6 S orange)",
+        "palette : Fairweather"
+      ]
+    },
+    "valorant": {
+      "output": [
+        "https://tracker.gg/valorant/profile/riot/GolfMan%23GROS/overview?platform=pc&playlist=competitive&season=d816f426-48ea-f052-117f-9697a155b319"
+      ]
+    },
+    "cs-go": { "output": ["https://faceittracker.net/players/GolfMan"] },
+    "montre": { "output": ["Seiko 5 Sports SRPL77K1"] },
+    "film": { "output": ["Mon top 3 : Aftersun, Prisoners, Joker", "Mention spéciale à The Game"] },
+    "inspiration": {
+      "output": [
+        "Mes inspirations :",
+        "- le Neumorphism pour les boutons et le minimalisme général",
+        "- la couleur de mon arc au soleil"
+      ]
+    }
+  },
+  "aliases": { "?": "help" }
+}

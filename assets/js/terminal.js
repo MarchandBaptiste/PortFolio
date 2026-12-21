@@ -1,13 +1,15 @@
-import { lockScroll, unlockScroll, setPageInert} from "./utils.js";
+import { lockScroll, unlockScroll, setPageInert } from "./utils.js";
 /**
  * Détecte la séquence "cmd" et gère la modale terminal
  */
 export function Terminal() {
+  const PROJECTS_URL = "./assets/json/terminal.json";
   const modal = document.getElementById("terminal-modal");
   if (!modal) return;
   const closeBtn = modal.querySelector("#close-terminal");
   const target = ["c", "m", "d"];
   let buffer = [];
+  let terminalData = null;
   let timer = null;
   let lastFocused = null;
   const reset = () => {
@@ -74,7 +76,7 @@ export function Terminal() {
     modal.style.display = "none";
     modal.setAttribute("aria-hidden", "true");
     unlockScroll();
-    setPageInert(false)
+    setPageInert(false);
     if (lastFocused instanceof HTMLElement) {
       lastFocused.focus();
     }
@@ -94,10 +96,22 @@ export function Terminal() {
     if (document.hidden) reset();
   });
 
+  async function loadTerminal() {
+    try {
+      const response = await fetch(PROJECTS_URL);
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+      terminalData = await response.json();
+    } catch (error) {
+      console.error("Erreur chargement terminal :", error);
+    }
+  }
+
   const isSameSequence = (a, b) =>
     a.length === b.length && a.every((item, i) => item === b[i]);
   // Vérificateur de sequence
-  window.addEventListener("keydown", (event) => {
+  window.addEventListener("keydown", async (event) => {
     if (document.hidden || isBlocked()) {
       reset();
       return;
@@ -111,6 +125,7 @@ export function Terminal() {
     if (isSameSequence(buffer, target)) {
       event.preventDefault();
       reset();
+      await loadTerminal();
       openModal();
     }
   });
