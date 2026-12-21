@@ -81,6 +81,9 @@ export function Terminal() {
     if (document.hidden) reset();
   });
 
+  const isSameSequence = (a, b) =>
+    a.length === b.length && a.every((item, i) => item === b[i]);
+  // Vérificateur de sequence
   window.addEventListener("keydown", (event) => {
     if (document.hidden || isBlocked()) {
       reset();
@@ -92,7 +95,7 @@ export function Terminal() {
     buffer = [...buffer, key].slice(-target.length);
     clearTimeout(timer);
     timer = setTimeout(reset, 2000);
-    if (buffer.join("") === target.join("")) {
+    if (isSameSequence(buffer, target)) {
       event.preventDefault();
       reset();
       openModal();
