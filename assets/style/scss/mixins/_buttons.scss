@@ -7,9 +7,9 @@
     6px 6px 14px var(--neu-dark),
     -6px -6px 14px var(--neu-light);
   transition:
-    box-shadow 0.25s ease,
-    color 0.25s ease,
-    transform 0.25s ease;
+    box-shadow v.$transition-fast,
+    color v.$transition-fast,
+    transform v.$transition-fast;
   &:hover {
     color: var(--orange);
     box-shadow:

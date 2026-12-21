@@ -188,7 +188,7 @@ html.lenis body {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
-  transition: color 0.3s;
+  transition: color 0.3s ease;
   position: relative;
 }
 .header__link::after {
@@ -224,7 +224,7 @@ html.lenis body {
   fill: currentColor;
   color: var(--muted);
   cursor: pointer;
-  transition: color 0.3s, transform 0.2s;
+  transition: color 0.3s ease, transform 0.2s ease;
 }
 .header__svg:hover {
   color: var(--orange);
@@ -241,7 +241,7 @@ html.lenis body {
   color: inherit;
   font: inherit;
   cursor: pointer;
-  transition: background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+  transition: background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
 }
 .header__btn:hover {
   color: var(--orange);
@@ -299,7 +299,7 @@ html.lenis body {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--footer-text);
-  transition: color 0.3s;
+  transition: color 0.3s ease;
 }
 .footer__link:hover {
   color: var(--orange);
@@ -352,18 +352,87 @@ html.lenis body {
   }
 }
 .hero__photo-wrapper {
+  position: relative;
   width: 140px;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--bg);
+  perspective: 800px;
+  flex-shrink: 0;
+  isolation: isolate;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 @media screen and (min-width: 768px) {
   .hero__photo-wrapper {
     width: clamp(200px, 22vw, 300px);
   }
 }
+.hero__photo-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 6px 6px 15px var(--neu-dark), inset -6px -6px 15px var(--neu-light);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+@media screen and (min-width: 1024px) {
+  .hero__photo-wrapper:hover::after {
+    opacity: 1;
+  }
+  .hero__photo-wrapper:hover .hero__img-pp {
+    transform: translateZ(-75px) scale(0.99);
+    opacity: 0.02;
+    filter: blur(2px) brightness(0.6);
+  }
+  .hero__photo-wrapper:hover .hero__easteregg {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+}
+.hero__easteregg {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  margin: 0;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5rem;
+  color: var(--text-soft);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.94);
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+.hero__photo-wrapper:hover .hero__easteregg {
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0s linear 0s, transform 0.3s ease;
+}
+.hero__img-pp {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1rem;
+  display: block;
+  transform-origin: center;
+  transition: transform 0.3s ease, opacity 0.3s ease, filter 0.3s ease;
+}
 .hero__btn-primary {
   --btn-fill: var(--neu-surface);
   background: var(--btn-fill);
   box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
-  transition: box-shadow 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition: box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .hero__btn-primary:hover {
   color: var(--orange);
@@ -402,7 +471,7 @@ html.lenis body {
   --btn-fill: var(--neu-surface);
   background: var(--btn-fill);
   box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
-  transition: box-shadow 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition: box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .hero__icon-btn:hover {
   color: var(--orange);
@@ -432,17 +501,6 @@ html.lenis body {
   object-fit: contain;
   opacity: 0.9;
   fill: currentColor;
-}
-.hero__img-pp {
-  width: 100%;
-  aspect-ratio: 4/5;
-  object-fit: cover;
-  border-radius: 16px;
-  display: block;
-  transition: filter 0.4s;
-}
-.hero__img-pp:hover {
-  filter: grayscale(0%);
 }
 .hero__content {
   flex: 1;
@@ -519,7 +577,7 @@ html.lenis body {
   --btn-fill: var(--neu-surface);
   background: var(--btn-fill);
   box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
-  transition: box-shadow 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition: box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .projects__filter-btn:hover {
   color: var(--orange);
@@ -551,7 +609,7 @@ html.lenis body {
   --btn-fill: var(--neu-surface);
   background: var(--btn-fill);
   box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
-  transition: box-shadow 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition: box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .projects__show-all:hover {
   color: var(--orange);
@@ -610,7 +668,7 @@ html.lenis body {
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 .project-card:hover {
   transform: translateY(-4px);
@@ -688,6 +746,7 @@ html.lenis body {
   border-radius: 999px;
   color: var(--text);
   background: var(--chip-bg);
+  transition: border-color 0.3s ease;
 }
 
 .kanban {
@@ -819,7 +878,7 @@ html.lenis body {
   --btn-fill: var(--neu-surface);
   background: var(--btn-fill);
   box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
-  transition: box-shadow 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition: box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .modal__btn-primary:hover {
   color: var(--orange);
@@ -855,7 +914,7 @@ html.lenis body {
   --btn-fill: var(--neu-surface);
   background: var(--btn-fill);
   box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
-  transition: box-shadow 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  transition: box-shadow 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 .modal__btn-secondary:hover {
   color: var(--orange);
@@ -997,13 +1056,123 @@ html.lenis body {
   font-size: 15px;
   line-height: 1;
   z-index: 2;
-  transition: color 0.25s ease, box-shadow 0.25s ease;
+  transition: color 0.2s ease, box-shadow 0.2s ease;
 }
 .modal__close-modal:hover {
   color: var(--orange);
 }
 .modal__close-modal:active {
   box-shadow: inset 2px 2px 5px var(--neu-dark), inset -2px -2px 5px var(--neu-light);
+}
+
+.terminal {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.408);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 202;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+.terminal__window {
+  width: 85%;
+  max-height: 90vh;
+}
+@media screen and (min-width: 1024px) {
+  .terminal__window {
+    width: 60%;
+  }
+}
+.terminal__window {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #000000;
+  border-radius: 1rem;
+  box-shadow: 0px 0px 30px 2px var(--sheet-shadow);
+}
+.terminal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #000000;
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+}
+.terminal__title {
+  margin: 0;
+  font-size: small;
+  font-weight: 500;
+  color: #fff;
+}
+.terminal__close-modal {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1058823529);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.terminal__close-modal:hover {
+  background: rgba(255, 94, 86, 0.14);
+  border-color: red;
+  color: red;
+}
+.terminal__close-modal:active {
+  transform: scale(0.95);
+}
+.terminal__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 1rem;
+  overscroll-behavior: contain;
+}
+.terminal__ligne {
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: rgba(243, 226, 216, 0.32);
+}
+.terminal__prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-top: 0.25rem;
+}
+.terminal__chevron {
+  color: var(--orange);
+  font-weight: 700;
+  user-select: none;
+}
+.terminal__input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #fff;
+  font: inherit;
+  caret-color: var(--orange);
+}
+.terminal__input::placeholder {
+  color: rgba(243, 226, 216, 0.32);
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 /*# sourceMappingURL=style.css.map */
