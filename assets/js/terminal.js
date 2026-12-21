@@ -10,6 +10,7 @@ export function Terminal() {
   const target = ["c", "m", "d"];
   let buffer = [];
   let terminalData = null;
+  let loadPromise = null;
   let timer = null;
   let lastFocused = null;
   const reset = () => {
@@ -73,11 +74,17 @@ export function Terminal() {
 
   const closeModal = () => {
     if (!isTerminalOpen()) return;
+    if (
+      modal.contains(document.activeElement) &&
+      document.activeElement instanceof HTMLElement
+    ) {
+      document.activeElement.blur();
+    }
     modal.style.display = "none";
     modal.setAttribute("aria-hidden", "true");
     unlockScroll();
     setPageInert(false);
-    if (lastFocused instanceof HTMLElement) {
+    if (lastFocused instanceof HTMLElement && lastFocused.isConnected) {
       lastFocused.focus();
     }
     lastFocused = null;
@@ -97,14 +104,19 @@ export function Terminal() {
   });
 
   async function loadTerminal() {
-    try {
+    if (terminalData) return terminalData;
+    if (loadPromise) return loadPromise;
+    loadPromise = (async () => {
       const response = await fetch(PROJECTS_URL);
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
       terminalData = await response.json();
+      return terminalData;
+    })();
+    try {
+      return await loadPromise;
     } catch (error) {
-      console.error("Erreur chargement terminal :", error);
+      loadPromise = null;
+      throw error;
     }
   }
 
