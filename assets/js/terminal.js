@@ -1,3 +1,4 @@
+import { lockScroll, unlockScroll, setPageInert} from "./utils.js";
 /**
  * Détecte la séquence "cmd" et gère la modale terminal
  */
@@ -8,6 +9,7 @@ export function Terminal() {
   const target = ["c", "m", "d"];
   let buffer = [];
   let timer = null;
+  let lastFocused = null;
   const reset = () => {
     buffer = [];
     clearTimeout(timer);
@@ -54,8 +56,12 @@ export function Terminal() {
   };
 
   const openModal = () => {
+    if (isTerminalOpen()) return;
+    lastFocused = document.activeElement;
+    setPageInert(true);
     modal.style.display = "flex";
     modal.setAttribute("aria-hidden", "false");
+    lockScroll();
     const input = modal.querySelector(".terminal__input");
     if (input) {
       input.value = "";
@@ -64,8 +70,15 @@ export function Terminal() {
   };
 
   const closeModal = () => {
+    if (!isTerminalOpen()) return;
     modal.style.display = "none";
     modal.setAttribute("aria-hidden", "true");
+    unlockScroll();
+    setPageInert(false)
+    if (lastFocused instanceof HTMLElement) {
+      lastFocused.focus();
+    }
+    lastFocused = null;
   };
   closeBtn?.addEventListener("click", closeModal);
   modal.addEventListener("click", (event) => {

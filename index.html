@@ -353,53 +353,52 @@
             </div>
           </div>
         </section>
-
-        <div
-          id="project-modal"
-          class="modal"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="modal-title"
-          style="display: none"
+      </main>
+    </div>
+    <div
+      id="project-modal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      style="display: none"
+    >
+      <div class="modal__content">
+        <div class="modal__sheet-handle" aria-hidden="true"></div>
+        <button
+          id="close-modal"
+          class="modal__close-modal"
+          type="button"
+          aria-label="Fermer"
         >
-          <div class="modal__content">
-            <div class="modal__sheet-handle" aria-hidden="true"></div>
-            <button
-              id="close-modal"
-              class="modal__close-modal"
-              type="button"
-              aria-label="Fermer"
+          ✖
+        </button>
+        <div class="modal__media">
+          <img id="modal-img" alt="" />
+        </div>
+        <div class="modal__body">
+          <p id="modal-tag" class="modal__tag"></p>
+          <h2 id="modal-title" class="modal__title"></h2>
+          <p id="modal-desc" class="modal__desc"></p>
+          <div class="modal__techs" id="modal-techs"></div>
+          <div class="modal__links">
+            <a
+              id="modal-code"
+              class="modal__btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Code source</a
             >
-              ✖
-            </button>
-            <div class="modal__media">
-              <img id="modal-img" alt="" />
-            </div>
-            <div class="modal__body">
-              <p id="modal-tag" class="modal__tag"></p>
-              <h2 id="modal-title" class="modal__title"></h2>
-              <p id="modal-desc" class="modal__desc"></p>
-              <div class="modal__techs" id="modal-techs"></div>
-              <div class="modal__links">
-                <a
-                  id="modal-code"
-                  class="modal__btn-secondary"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Code source</a
-                >
-                <a
-                  id="modal-demo"
-                  class="modal__btn-primary"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Voir en ligne</a
-                >
-              </div>
-            </div>
+            <a
+              id="modal-demo"
+              class="modal__btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Voir en ligne</a
+            >
           </div>
         </div>
-      </main>
+      </div>
     </div>
     <div
       id="terminal-modal"
@@ -422,7 +421,7 @@
           </button>
         </div>
 
-        <div class="terminal__body">
+        <div class="terminal__body" data-lenis-prevent>
           <div
             id="terminal-ligne"
             class="terminal__ligne"

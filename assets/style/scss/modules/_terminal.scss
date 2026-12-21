@@ -17,7 +17,7 @@
     width: 85%;
     max-height: 90vh;
     @include m.respond-to(lg) {
-        width: 60%;
+      width: 60%;
     }
     display: flex;
     flex-direction: column;
@@ -78,6 +78,7 @@
     flex-direction: column;
     gap: 0.75rem;
     font-size: v.$spacing-md;
+    overscroll-behavior: contain;
   }
 
   &__ligne {
@@ -112,4 +113,7 @@
       color: rgba(243, 226, 216, 0.32);
     }
   }
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
