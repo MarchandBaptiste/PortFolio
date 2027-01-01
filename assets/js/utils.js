@@ -7,6 +7,7 @@ const lenis = new Lenis({
 });
 const INERT_TARGETS = [".l-page-wrapper", ".footer"];
 let scrollLocks = 0;
+document.getElementById("current-year").textContent = new Date().getFullYear();
 
 /**
  * Permet de construire le badge techBadges

@@ -126,7 +126,6 @@ function renderProjects(list) {
     card.setAttribute("role", "button");
     card.tabIndex = 0;
 
-    const techBadgesHTML = renderTechBadges(project.techBadges);
     const shortDescription = project.description
       ? `${project.description.slice(0, 100)}${project.description.length > 100 ? "..." : ""}`
       : "";
