@@ -164,7 +164,7 @@ export function Terminal() {
   }
 
   /** Affiche une réponse de commande */
-  const appendOutput = (entry, className = "") => {
+  const appendOutput = (entry, ) => {
     const lines = Array.isArray(entry?.output)
       ? entry.output
       : typeof entry === "string"
@@ -172,7 +172,7 @@ export function Terminal() {
         : entry != null
           ? [String(entry)]
           : [];
-    lines.forEach((line) => appendLine(line, className));
+    lines.forEach((line) => appendLine(line));
   };
 
   /** Formate la liste des commandes disponibles*/
